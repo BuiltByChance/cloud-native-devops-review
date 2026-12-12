@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /readers/{reader}/saved/{book} {
+      function own() {
+        return request.auth != null && request.auth.uid == reader;
+      }
+      function valid() {
+        let value = request.resource.data;
+        return value.keys().hasOnly(['title', 'done'])
+          && value.title is string && value.title.size() > 0 && value.title.size() <= 60
+          && value.done is bool;
+      }
+      allow get, list, delete: if own();
+      allow create, update: if own() && valid();
+    }
+  }
+}

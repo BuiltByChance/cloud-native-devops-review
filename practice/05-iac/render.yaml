@@ -1,0 +1,35 @@
+- name: Render the shelf practice configuration
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    target: "{{ playbook_dir }}/lab-rendered"
+  tasks:
+    - name: Verify the expected input
+      ansible.builtin.assert:
+        that:
+          - app_name == "shelf"
+          - app_port | int == 8080
+          - app_copies | int >= 1
+          - app_copies | int <= 5
+
+    - name: Create an isolated local output directory
+      ansible.builtin.file:
+        path: "{{ target }}"
+        state: directory
+        mode: "0750"
+
+    - name: Write application settings
+      ansible.builtin.copy:
+        dest: "{{ target }}/shelf.properties"
+        mode: "0640"
+        content: |
+          app={{ app_name }}
+          port={{ app_port }}
+          replicas={{ app_copies }}
+      notify: Report configuration change
+
+  handlers:
+    - name: Report configuration change
+      ansible.builtin.debug:
+        msg: "Configuration changed. A real deployment could reload the service here."

@@ -1,0 +1,11 @@
+{
+  "name": "study-16-07-edge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node edge.test.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260730.0"
+  }
+}

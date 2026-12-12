@@ -1,0 +1,10 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+hostname guest-book
+echo "guest name=$(hostname) kernel=$(uname -r) init=$$"
+grep '^MemTotal:' /proc/meminfo
+echo "guest message: $(cat /lesson.txt)"
+poweroff -f
