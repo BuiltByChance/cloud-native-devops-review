@@ -59,6 +59,25 @@ print("finished")
 
 [容器的生命周期](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)　·　[容器存储与卷](https://docs.docker.com/engine/storage/)
 
+## 换个情况，自己判断
+
+容器执行 /shelf info，打印出环境信息，很快以退出码 0 停止。第一步应该怎么判断？
+
+- **A**　镜像一定已经随程序退出而损坏
+- **B**　核对入口是否是一次性任务
+- **C**　容器只要退出就证明程序崩溃了
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 容器的主进程完成后容器可以结束。短任务正常结束与持续提供网络服务是两种不同预期。
+
+**如果你选了 A**　一次实例运行结束通常不会把启动它所用的只读镜像内容改坏。
+
+**如果你选了 C**　正常完成也会退出。还要核对命令用途、状态码和输出。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0204)

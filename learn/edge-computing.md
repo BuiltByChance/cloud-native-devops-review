@@ -77,6 +77,25 @@ if (hit) return respond(hit, "HIT", "public, max-age=0, s-maxage=60");
 
 [Worker 请求入口](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/)　·　[Cache API 的地域范围](https://developers.cloudflare.com/workers/runtime-apis/cache/)　·　[Miniflare 本地运行](https://developers.cloudflare.com/workers/testing/miniflare/get-started/)
 
+## 换个情况，自己判断
+
+边缘节点可以复用公开书目，会员却有个人收藏标记。应在处理流程的哪一步区分这两种请求？
+
+- **A**　先返回共享副本，之后再决定它是否属于个人内容
+- **B**　在查共享缓存前先分流，个性化内容走独立的处理路径
+- **C**　只要都在边缘节点执行，相同路径的内容一定相同
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 公共内容可以复用。对会员请求要走相应的身份和数据处理路径，避免把个人信息混进共享副本。
+
+**如果你选了 A**　一旦响应已经送出，事后检查无法纠正这次交付。
+
+**如果你选了 C**　执行地点不决定返回内容。用户身份和语言等输入仍可能改变页面。
+
+</details>
+
 ---
 
 **继续动手**　[在边缘缓存不同语言的书目，隔离会员请求](../practice/07-edge/README.md)　·　[独立完成一道变式](../practice/07-edge/README.md#try-c0604)

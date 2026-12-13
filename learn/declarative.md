@@ -67,6 +67,25 @@ spec:
 
 [Kubernetes 的声明式配置](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)　·　[对象的 spec 与 status](https://kubernetes.io/docs/concepts/overview/working-with-objects/)
 
+## 换个情况，自己判断
+
+当前已有 1 个健康实例。连续两次提交同一份「期望总数 3」的声明，且每次都等到稳定。最终有几个？
+
+- **A**　7 个
+- **B**　3 个
+- **C**　4 个
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 第一轮需要补 2 个。第二次看到当前值已经等于目标，无须再增加。
+
+**如果你选了 A**　这相当于连续做了两遍加 3 的命令。相同的目标没有要求重复累加。
+
+**如果你选了 C**　这是把首次声明误读成在现有数量上再加 3。声明描述最终总量。
+
+</details>
+
 ---
 
 **继续动手**　[Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](../practice/03-kubernetes/README.md)　·　[独立完成一道变式](../practice/03-kubernetes/README.md#try-c0303)

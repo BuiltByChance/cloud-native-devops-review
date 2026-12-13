@@ -103,6 +103,25 @@ var.copies >= 1 && var.copies <= 5 && floor(var.copies) == var.copies
 
 [变量](https://developer.hashicorp.com/terraform/language/values/variables)　·　[内置资源](https://developer.hashicorp.com/terraform/language/resources/terraform-data)　·　[读懂 plan 的退出码](https://developer.hashicorp.com/terraform/cli/commands/plan)
 
+## 换个情况，自己判断
+
+在本地 Terraform 练习中将 copies 从 2 改成 3，只执行 plan 看到变更。已经创建第三台云服务器了吗？
+
+- **A**　还没有，但只要读取 output 就会自动执行部署
+- **B**　没有，plan 预览变化，本例资源本身也只保存练习数据
+- **C**　已经创建，所有叫 copies 的字段都会被识别成云主机数量
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 即便接着应用这里的 terraform&#95;data，也只是更新对应的状态与输出。创建机器需要实际的资源定义和提供程序。
+
+**如果你选了 A**　output 用于展示已有输出，不会把待执行的计划应用到目标系统。
+
+**如果你选了 C**　本地字段名由作者取名。资源类型和配置决定实际管理的对象。
+
+</details>
+
 ---
 
 **继续动手**　[Terraform 计划一次变更，Ansible 把它写成应用配置](../practice/05-iac/README.md)　·　[独立完成一道变式](../practice/05-iac/README.md#try-c0502)

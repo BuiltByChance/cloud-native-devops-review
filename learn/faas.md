@@ -80,6 +80,25 @@ for value, expected in [("17", 200), ("18", 404), ("", 400), (None, 400)]:
 
 [Python 处理函数](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)　·　[HTTP API 事件与返回结构](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
 
+## 换个情况，自己判断
+
+本章 Python 函数返回的 reply 是字典，但 reply&#91;"body"&#93; 是一段 JSON 文字。该怎样得到书名字段？
+
+- **A**　直接把字符串当字典，读 reply&#91;"body"&#93;&#91;"title"&#93;
+- **B**　json.loads(reply&#91;"body"&#93;)&#91;"title"&#93;
+- **C**　先对 body 再做一次 json.dumps 就能直接访问字段
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 先把字符串解析为 Python 数据对象，再按字段名访问字典。外层与里层的类型可以不同。
+
+**如果你选了 A**　本例 body 仍是字符串。普通字符串不能拿字段名作为字符下标。
+
+**如果你选了 C**　dumps 的方向是把对象编码成 JSON 文本。这里需要从文本还原对象。
+
+</details>
+
 ---
 
 **继续动手**　[给书目做一个无服务器查询入口和受权限保护的个人书单](../practice/06-serverless/README.md)　·　[独立完成一道变式](../practice/06-serverless/README.md#try-c0602)

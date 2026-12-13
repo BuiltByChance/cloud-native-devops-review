@@ -62,6 +62,25 @@ docker image inspect book-shelf:1 --format '{{.Config.User}} {{.Config.Entrypoin
 
 [Dockerfile 参考](https://docs.docker.com/reference/dockerfile/)　·　[构建上下文](https://docs.docker.com/build/concepts/context/)　·　[以摘要固定镜像](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)
 
+## 换个情况，自己判断
+
+修改了 Dockerfile 中的默认启动程序，电脑上原有容器仍然执行老程序。怎样让修改真正参与下一次验证？
+
+- **A**　重新构建新版本镜像，并从这份新镜像创建练习容器
+- **B**　只保存 Dockerfile 就能改掉已经启动的进程
+- **C**　给旧容器改名就能重新读取本地 Dockerfile
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** Dockerfile 是构建说明。镜像由构建生成，已有容器也不会随说明文件的保存自动改用新镜像。
+
+**如果你选了 B**　保存文本没有进行构建，也没有触及已运行实例的入口。
+
+**如果你选了 C**　容器名用来定位实例，改名没有替换它依赖的镜像或程序。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0206)

@@ -45,6 +45,25 @@ Hypervisor 常译为虚拟机监控程序。它负责让多个来宾在受控的
 
 [系统仿真与加速器](https://www.qemu.org/docs/master/system/introduction.html)　·　[Hypervisor 的职责](https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor)
 
+## 换个情况，自己判断
+
+两台虚拟机内各显示一颗虚拟 CPU。能据此断定宿主机有两颗物理处理器分别独占给它们吗？
+
+- **A**　不能，虚拟处理器可由虚拟化层调度到可用的物理资源上
+- **B**　能，来宾每多显示一个 CPU，主机就必须安装一颗新处理器
+- **C**　能，因为两台机器各自有编号为 1 的进程
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 来宾看到的是自己的硬件视图。要了解实际分配、共享和绑定情况还要检查宿主侧配置。
+
+**如果你选了 B**　虚拟处理器的数量不要求与物理处理器一对一对应。
+
+**如果你选了 C**　进程号表达来宾内的进程身份，不能说明物理处理器是否独享。
+
+</details>
+
 ---
 
 **继续动手**　[让一台最小虚拟机自己报告内核、内存和第一个进程](../practice/01-vm/README.md)　·　[独立完成一道变式](../practice/01-vm/README.md#try-c0203)

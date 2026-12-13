@@ -75,6 +75,25 @@ copy 在这里管理整个文件，会恢复预期的三行，并通知 handler�
 
 [Playbook](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html)　·　[预演与差异](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html)
 
+## 换个情况，自己判断
+
+Ansible 第一次把配置文件写成指定三行，第二次同样输入执行后显示 changed=0，文件内容正确。如何理解？
+
+- **A**　changed=0 表示执行时发生了一个错误
+- **B**　任务检查到已经符合目标，这次无须再改文件
+- **C**　只要执行成功，每次都应该把三行再追加一遍
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 重复执行相同任务后状态稳定，体现了这一写入方式的幂等性。还可改一个输入再验证会有变化。
+
+**如果你选了 A**　它统计发生改动的任务。失败情况需要另外查看 failed 等信息。
+
+**如果你选了 C**　目标是文件恰好具有指定内容，持续追加会使第二次的结果不再符合要求。
+
+</details>
+
 ---
 
 **继续动手**　[Terraform 计划一次变更，Ansible 把它写成应用配置](../practice/05-iac/README.md)　·　[独立完成一道变式](../practice/05-iac/README.md#try-c0503)

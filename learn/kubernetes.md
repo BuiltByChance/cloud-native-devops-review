@@ -104,6 +104,25 @@ undo 将应用的 Pod 模板恢复到先前可用的修订。等到恢复 2/2，
 
 [架构](https://kubernetes.io/docs/concepts/architecture/)　·　[Deployment 滚动更新](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)　·　[Service](https://kubernetes.io/docs/concepts/services-networking/service/)　·　[kind 导入本地镜像](https://kind.sigs.k8s.io/docs/user/quick-start/)
 
+## 换个情况，自己判断
+
+Kubernetes 滚动更新时，新 Pod 一直未就绪，旧副本还在服务。怎样判断是否可以宣布发布成功？
+
+- **A**　核实 rollout 状态和新副本就绪情况，实测服务响应
+- **B**　能打开一次首页就说明所有新副本都已替换完成
+- **C**　提交清单的命令一返回，就等于上线流程全部完成
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 旧副本可能仍在回答请求。需要证明目标版本已经就绪且业务行为正确，必要时处理失败的发布。
+
+**如果你选了 B**　单次访问可能由旧副本处理。它无法证明新版本的数量和状态。
+
+**如果你选了 C**　提交成功表示系统接受了期望状态，后面的调度和容器启动仍需要时间。
+
+</details>
+
 ---
 
 **继续动手**　[Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](../practice/03-kubernetes/README.md)　·　[独立完成一道变式](../practice/03-kubernetes/README.md#try-c0302)

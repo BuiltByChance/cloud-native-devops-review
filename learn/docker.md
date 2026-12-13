@@ -94,6 +94,25 @@ docker run -d --rm --name shelf-web --read-only -p 127.0.0.1:18080:8080 book-she
 
 [创建和运行容器](https://docs.docker.com/reference/cli/docker/container/run/)　·　[在已有容器内执行命令](https://docs.docker.com/reference/cli/docker/container/exec/)　·　[端口发布](https://docs.docker.com/engine/network/port-publishing/)
 
+## 换个情况，自己判断
+
+本机将 18080 发布到容器 8080，进程已启动，准备端点暂时返回 503。几秒后同一地址返回 200。如何解释？
+
+- **A**　必须把本机端口也改成 8080，两个数字不同就无法转发
+- **B**　503 表明请求根本没有到达任何能说 HTTP 的程序
+- **C**　端口映射已经能传回响应，应用的准备状态随后才改变
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 503 说明已有 HTTP 答复。程序预热完成前仍可主动表示当前不适合接业务请求。
+
+**如果你选了 A**　发布规则允许两边使用不同端口。当前已经通过 18080 获得答复。
+
+**如果你选了 B**　完全无法连接通常拿不到这样的 HTTP 响应。这里要结合准备端点自己的逻辑。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0205)

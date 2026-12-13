@@ -74,6 +74,25 @@ await assertFails(updateDoc(alice, {title:""}));
 
 [保护字段](https://firebase.google.com/docs/firestore/security/rules-fields)　·　[本地规则测试](https://firebase.google.com/docs/firestore/security/test-rules-emulator)　·　[Firebase CLI](https://firebase.google.com/docs/cli)
 
+## 换个情况，自己判断
+
+本人已登录，路径也属于本人，保存书单时将 done 写成 "false" 仍被 Firestore 练习规则拒绝。先改什么？
+
+- **A**　把英文改成大写字符串 "FALSE"
+- **B**　只要已经登录，任何字段类型都应该能通过
+- **C**　把 done 改成布尔值 false
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 身份条件通过后还要验证写入结果。带双引号的是字符串，和规则要求的布尔类型不同。
+
+**如果你选了 A**　只改变字母大小写，外面的引号仍让这个值保持字符串类型。
+
+**如果你选了 B**　权限和数据有效性是独立要求。登录身份正确也要提交符合约定的内容。
+
+</details>
+
 ---
 
 **继续动手**　[给书目做一个无服务器查询入口和受权限保护的个人书单](../practice/06-serverless/README.md)　·　[独立完成一道变式](../practice/06-serverless/README.md#try-c0603)

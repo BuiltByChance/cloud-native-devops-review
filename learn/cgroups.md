@@ -57,6 +57,25 @@ else:
 
 [内核 cgroup v2 文档](https://docs.kernel.org/admin-guide/cgroup-v2.html)　·　[Docker 资源约束](https://docs.docker.com/engine/containers/resource_constraints/)
 
+## 换个情况，自己判断
+
+cgroup v2 中 cpu.max 显示 25000 100000。忽略更严格的上级约束，如何读这两个数？
+
+- **A**　每个周期内可用 25000 微秒的 CPU 时间
+- **B**　进程已经连续运行了 25000 秒
+- **C**　系统承诺每时每刻都为它保留四分之一资源
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 每 100000 微秒的周期内可用 25000 微秒 CPU 时间。两者相除得 0.25，长期上限约为一个逻辑 CPU 满载能力的四分之一。
+
+**如果你选了 B**　这里是额度和周期的配置值，都以微秒计量，并非累计运行时间。
+
+**如果你选了 C**　上限用于限制可用量。它本身没有承诺最低可得份额或固定的执行时刻。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0208)

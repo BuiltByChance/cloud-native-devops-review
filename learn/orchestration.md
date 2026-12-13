@@ -53,6 +53,25 @@ for phase in ["warming", "ready", "failed"]:
 
 [Kubernetes 与容器编排](https://kubernetes.io/docs/concepts/overview/)　·　[资源请求和限制](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
+## 换个情况，自己判断
+
+人工启动两个实例后，一台主机退出。希望即使没有人再次下命令，也能在有资源时补回第二个实例。最需要什么？
+
+- **A**　把初次启动的命令抄写两遍并放进笔记
+- **B**　给两个实例使用相同的显示标题
+- **C**　用编排系统持续维护副本数
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 目标长期保留后，系统才能在现实发生变化时再次比较并采取动作，还需要可用容量与启动条件。
+
+**如果你选了 A**　笔记有助于复盘，无法自行观察后来的机器故障并启动替代者。
+
+**如果你选了 B**　显示标题没有持续维护运行数量的行为。
+
+</details>
+
 ---
 
 **继续动手**　[Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](../practice/03-kubernetes/README.md)　·　[独立完成一道变式](../practice/03-kubernetes/README.md#try-c0301)

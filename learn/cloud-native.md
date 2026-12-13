@@ -48,6 +48,25 @@
 
 [CNCF 对云原生的定义](https://github.com/cncf/toc/blob/main/DEFINITION.md)　·　[Kubernetes 概览](https://kubernetes.io/docs/concepts/overview/)
 
+## 换个情况，自己判断
+
+书目实例丢失后，只有原管理员记得曾在机器里手改了哪些配置。哪项改动最能帮助别人恢复服务？
+
+- **A**　给原机器多加内存，但继续只在机器内保存唯一一份资料
+- **B**　把服务改名为 cloud-shelf，原机器继续手工维护
+- **C**　留下可重建的版本、配置与部署步骤，在另一实例验证恢复结果
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 实际重建可以发现缺失的参数、依赖和持久数据，并检验离开原机器后是否可用。
+
+**如果你选了 A**　资源容量和恢复能力是两类问题。机器丢失时资料仍然一并丢失。
+
+**如果你选了 B**　改名没有保存运行条件，故障后仍然要靠个人记忆。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0201)

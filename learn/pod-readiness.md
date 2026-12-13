@@ -66,6 +66,25 @@ readinessProbe:
 
 [Pod 的协作方式](https://kubernetes.io/docs/concepts/workloads/pods/)　·　[就绪、存活和启动探测](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
 
+## 换个情况，自己判断
+
+Pod 显示 Running，但书目程序预热时就绪探测一直失败。通常希望 Service 怎样处理？
+
+- **A**　一次就绪探测失败就必定立刻重启容器
+- **B**　暂时不把普通业务流量交给它，待就绪后再纳入
+- **C**　Running 已经保证每次查书都能成功
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 运行阶段只说明容器等处于相应生命周期。就绪判断帮助决定服务是否应该接收业务请求。
+
+**如果你选了 A**　就绪探测主要影响接收流量。重启判断还涉及存活探测、启动探测和重启策略。
+
+**如果你选了 C**　容器中的进程已经启动，依赖与数据却可能还没准备好。
+
+</details>
+
 ---
 
 **继续动手**　[Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](../practice/03-kubernetes/README.md)　·　[独立完成一道变式](../practice/03-kubernetes/README.md#try-c0305)

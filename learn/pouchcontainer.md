@@ -59,6 +59,25 @@ for path in ["/v1.24/containers/json", "/v1.24/containers/json?all=true"]:
 
 [官方源码与项目说明](https://github.com/AliyunContainerService/pouch)　·　[1.3.1 版本](https://github.com/AliyunContainerService/pouch/releases/tag/1.3.1)
 
+## 换个情况，自己判断
+
+旧环境里执行 pouch ps -a 与 docker ps -a 得到不同清单。比较结果前应该先弄清什么？
+
+- **A**　只要子命令都叫 ps，看到的就一定是同一份状态
+- **B**　两个命令分别连接哪个后台服务，查看的实例范围是否一致
+- **C**　只要能找到命令文件，就说明对应后台服务一定正在运行
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 相似命令可能在查询不同服务的运行记录。先确认客户端、服务与实例的对应关系。
+
+**如果你选了 A**　子命令名字类似只能提示用途相似，不能证明数据来源相同。
+
+**如果你选了 C**　客户端存在与后台服务是否启动、连接是否成功需要分别判断。
+
+</details>
+
 ---
 
 **继续动手**　[PouchContainer 从一条 ps 命令读懂客户端与守护进程](../practice/04-pouch/README.md)　·　[独立完成一道变式](../practice/04-pouch/README.md#try-c0209)

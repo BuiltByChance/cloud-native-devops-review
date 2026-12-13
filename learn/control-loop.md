@@ -57,6 +57,25 @@ for turn in range(1, 6):
 
 [Kubernetes 控制器](https://kubernetes.io/docs/concepts/architecture/controller/)　·　[ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
 
+## 换个情况，自己判断
+
+控制器发出创建两份实例的请求，但其中一份实际启动失败。下一轮判断缺口时，应依据什么？
+
+- **A**　重新读取状态，核对进行中和已完成的动作
+- **B**　直接认定上次计划全部成功，不再读取实际状态
+- **C**　无论上次结果怎样，每次循环都重新增加两份
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 发出命令与结果生效有时间差，也可能失败。再次观察能防止漏补或重复创建。
+
+**如果你选了 B**　计划描述上次想做的事，无法证明实例已经运行。
+
+**如果你选了 C**　无条件追加会让成功的部分反复增加，逐渐偏离总量目标。
+
+</details>
+
 ---
 
 **继续动手**　[Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](../practice/03-kubernetes/README.md)　·　[独立完成一道变式](../practice/03-kubernetes/README.md#try-c0304)

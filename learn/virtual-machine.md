@@ -61,6 +61,25 @@ cp init "$d/root/init"
 
 [QEMU 直接启动 Linux](https://www.qemu.org/docs/master/system/linuxboot.html)　·　[Linux 初始根文件系统](https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html)
 
+## 换个情况，自己判断
+
+想在现有电脑里启动一套有自己 Linux 内核的练习环境，关掉它时主系统继续工作。哪种安排直接符合要求？
+
+- **A**　只为当前系统创建另一个登录账户
+- **B**　在虚拟机里安装 Linux，启动来宾操作系统
+- **C**　在同一个系统里再开一个终端窗口
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 来宾操作系统在虚拟硬件上启动自己的内核。正常关闭来宾可以保留宿主系统继续运行。
+
+**如果你选了 A**　不同账户能拥有各自文件和设置，运行时仍然共用同一套系统内核。
+
+**如果你选了 C**　终端是与程序交互的入口。新窗口没有启动另一套操作系统。
+
+</details>
+
 ---
 
 **继续动手**　[让一台最小虚拟机自己报告内核、内存和第一个进程](../practice/01-vm/README.md)　·　[独立完成一道变式](../practice/01-vm/README.md#try-c0202)

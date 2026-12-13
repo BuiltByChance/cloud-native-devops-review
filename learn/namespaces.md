@@ -52,6 +52,25 @@ docker exec shelf-b /shelf info
 
 [Linux 命名空间](https://man7.org/linux/man-pages/man7/namespaces.7.html)　·　[PID 命名空间](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)
 
+## 换个情况，自己判断
+
+两个正在运行的 Linux 容器各自显示主进程 PID 为 1。怎样解释同一个数字出现两次？
+
+- **A**　PID 为 1 就表示程序恰好只用一颗 CPU
+- **B**　两个容器一定指向同一个运行中的程序实例
+- **C**　进程号要结合所在的 PID 命名空间理解
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 不同命名空间各有进程编号视图。宿主侧可以用另外的编号区分这些进程。
+
+**如果你选了 A**　进程编号用于标识进程。CPU 使用量和限制需要看资源统计与设置。
+
+**如果你选了 B**　编号相等只说明各自在自己的视图里是 1，跨视图不能直接当唯一标识。
+
+</details>
+
 ---
 
 **继续动手**　[把书目服务装进镜像，再从容器里读出资源限制](../practice/02-docker/README.md)　·　[独立完成一道变式](../practice/02-docker/README.md#try-c0207)
