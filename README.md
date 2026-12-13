@@ -1,5 +1,9 @@
 # 容器、编排与云平台实战笔记
 
+先弄清一个程序怎样启动、要哪些文件和资源，再追踪怎样复制它、分配工作以及在退出后恢复服务。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　虚拟机开机时，究竟是哪一个系统在启动](learn/virtual-machine.md)　·　[全部 22 篇讲解](learn/README.md)
+
 以一个可以预热、探测和替换的书目服务为主线。先启动自己的 Linux 来宾，再构建一份最小镜像，用同一镜像验证 Kubernetes 的副本与流量。最后让配置可以复现，练习函数、个人书单权限和边缘缓存。
 
 - 想先做出可用服务，按 02 → 03 实操。需要独立的本地容器环境和本地练习集群。01 用软件仿真理解内核边界，04 面向维护旧 Pouch 项目的读者。
@@ -9,6 +13,38 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **7 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　让一台最小虚拟机自己报告内核、内存和第一个进程**
+
+[虚拟机](learn/virtual-machine.md)　·　[Hypervisor](learn/hypervisor.md)
+
+**02　把书目服务装进镜像，再从容器里读出资源限制**
+
+[云原生](learn/cloud-native.md)　·　[容器](learn/container.md)　·　[镜像](learn/image.md)　·　[Docker](learn/docker.md)　·　[Namespaces](learn/namespaces.md)　·　[cgroups](learn/cgroups.md)
+
+**03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测**
+
+[容器编排](learn/orchestration.md)　·　[声明式管理](learn/declarative.md)　·　[控制循环](learn/control-loop.md)　·　[Pod 与就绪探测](learn/pod-readiness.md)　·　[Kubernetes](learn/kubernetes.md)
+
+**04　PouchContainer 从一条 ps 命令读懂客户端与守护进程**
+
+[PouchContainer](learn/pouchcontainer.md)
+
+**05　Terraform 计划一次变更，Ansible 把它写成应用配置**
+
+[基础设施即代码](learn/iac.md)　·　[Terraform](learn/terraform.md)　·　[Ansible](learn/ansible.md)
+
+**06　给书目做一个无服务器查询入口和受权限保护的个人书单**
+
+[Serverless](learn/serverless.md)　·　[FaaS](learn/faas.md)　·　[BaaS](learn/baas.md)
+
+**07　在边缘缓存不同语言的书目，隔离会员请求**
+
+[CDN](learn/cdn.md)　·　[边缘计算](learn/edge-computing.md)
 
 ## 第一次动手
 

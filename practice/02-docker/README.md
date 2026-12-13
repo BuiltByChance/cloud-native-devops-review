@@ -1,6 +1,6 @@
 # 02　把书目服务装进镜像，再从容器里读出资源限制
 
-[← 上一章](../01-vm/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-kubernetes/README.md)
+[← 上一章](../01-vm/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-kubernetes/README.md)
 
 **验收目标**　能独立构建一个最小镜像，检查运行中容器的命名空间和资源配额，区分活着与可以接流量。
 
@@ -18,6 +18,8 @@
 ## 先定义服务的外部约定
 
 <a id="learn-c0201"></a><a id="learn-c0204"></a><a id="learn-c0205"></a><a id="learn-c0206"></a>
+
+**先读懂这一步**　[云原生](../../learn/cloud-native.md)　·　[容器](../../learn/container.md)　·　[Docker](../../learn/docker.md)　·　[镜像](../../learn/image.md)
 
 <details>
 <summary>先修回顾与原始资料 · 云原生 / 容器 / Docker / 镜像</summary>
@@ -66,6 +68,8 @@ ENTRYPOINT ["/shelf"]
 ## 看清隔离与配额
 
 <a id="learn-c0207"></a><a id="learn-c0208"></a>
+
+**先读懂这一步**　[Namespaces](../../learn/namespaces.md)　·　[cgroups](../../learn/cgroups.md)
 
 <details>
 <summary>先修回顾与原始资料 · Namespaces / cgroups</summary>
@@ -292,4 +296,4 @@ scratch 镜像只复制静态程序，已有 ENTRYPOINT 为 /shelf，可把 info
 
 ---
 
-[← 上一章](../01-vm/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-kubernetes/README.md)
+[← 上一章](../01-vm/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-kubernetes/README.md)

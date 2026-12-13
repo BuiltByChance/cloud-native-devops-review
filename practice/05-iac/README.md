@@ -1,6 +1,6 @@
 # 05　Terraform 计划一次变更，Ansible 把它写成应用配置
 
-[← 上一章](../04-pouch/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-serverless/README.md)
+[← 上一章](../04-pouch/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-serverless/README.md)
 
 **验收目标**　能区分声明、计划、状态和实际文件，预演从 2 到 3 的变更，并证明第二次执行不再产生修改。
 
@@ -18,6 +18,8 @@
 ## 决定谁负责哪份状态
 
 <a id="learn-c0501"></a><a id="learn-c0502"></a>
+
+**先读懂这一步**　[基础设施即代码](../../learn/iac.md)　·　[Terraform](../../learn/terraform.md)
 
 <details>
 <summary>先修回顾与原始资料 · 基础设施即代码 / Terraform</summary>
@@ -84,6 +86,8 @@ cat desired.json
 ## 渲染并检查是否幂等
 
 <a id="learn-c0503"></a>
+
+**先读懂这一步**　[Ansible](../../learn/ansible.md)
 
 <details>
 <summary>先修回顾与原始资料 · Ansible</summary>
@@ -215,4 +219,4 @@ ansible-playbook -i localhost, -c local render.yaml -e @desired.json
 
 ---
 
-[← 上一章](../04-pouch/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-serverless/README.md)
+[← 上一章](../04-pouch/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-serverless/README.md)

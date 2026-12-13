@@ -1,6 +1,6 @@
 # 01　让一台最小虚拟机自己报告内核、内存和第一个进程
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-docker/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-docker/README.md)
 
 **验收目标**　能构造一个最小 initramfs，指出虚拟机启动链上谁提供虚拟设备、谁执行内核、谁启动用户态进程。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0202"></a><a id="learn-c0203"></a>
+
+**先读懂这一步**　[虚拟机](../../learn/virtual-machine.md)　·　[Hypervisor](../../learn/hypervisor.md)
 
 <details>
 <summary>先修回顾与原始资料 · 虚拟机 / Hypervisor</summary>
@@ -136,4 +138,4 @@ poweroff -f
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-docker/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-docker/README.md)

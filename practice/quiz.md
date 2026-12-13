@@ -1,6 +1,6 @@
 # 容器、编排与云平台 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[虚拟机（Virtual Machine / VM）](01-vm/README.md#learn-c0202)**　软件模拟出 CPU、内存、磁盘和网卡等硬件环境，来宾系统在其中运行自己的内核和用户程序。
+**[虚拟机（Virtual Machine / VM）](../learn/virtual-machine.md)**　软件模拟出 CPU、内存、磁盘和网卡等硬件环境，来宾系统在其中运行自己的内核和用户程序。
 
 同一宿主可以运行需要不同内核的两个来宾系统。重启其中一个来宾时，另一台通常可以继续工作。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Hypervisor（虚拟机监控程序）](01-vm/README.md#learn-c0203)**　在物理资源和虚拟机之间提供虚拟硬件与隔离，协调 CPU 调度、内存映射和设备访问。可直接运行在硬件上，也可依托宿主系统。
+**[Hypervisor（虚拟机监控程序）](../learn/hypervisor.md)**　在物理资源和虚拟机之间提供虚拟硬件与隔离，协调 CPU 调度、内存映射和设备访问。可直接运行在硬件上，也可依托宿主系统。
 
 两台 VM 各配置 4 个虚拟 CPU。宿主繁忙时它们可竞争物理执行时间，虚拟 CPU 数量不代表独占核心数。
 
@@ -49,7 +49,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[云原生（Cloud Native）](02-docker/README.md#learn-c0201)**　围绕可扩展、可管理和可观测的系统组织应用与运维。借助松耦合组件、声明式接口与自动化，让变化可以被频繁验证和恢复。
+**[云原生（Cloud Native）](../learn/cloud-native.md)**　围绕可扩展、可管理和可观测的系统组织应用与运维。借助松耦合组件、声明式接口与自动化，让变化可以被频繁验证和恢复。
 
 书目服务按声明扩容，发布失败时依据错误率回退。重建任一实例后可从外部存储恢复所需状态。
 
@@ -64,7 +64,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[容器（Container）](02-docker/README.md#learn-c0204)**　普通 Linux 容器以受隔离和资源约束的进程运行应用，共享宿主内核，拥有独立的文件系统视图和可配置的网络等环境。
+**[容器（Container）](../learn/container.md)**　普通 Linux 容器以受隔离和资源约束的进程运行应用，共享宿主内核，拥有独立的文件系统视图和可配置的网络等环境。
 
 同一镜像启动 A、B 两个容器。A 在自身可写层创建的文件，B 默认看不到。若挂载同一数据卷则可共享。
 
@@ -79,7 +79,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Docker](02-docker/README.md#learn-c0205)**　围绕镜像构建、分发和容器运行提供工具。客户端向守护进程发出操作请求，镜像仓库保存并分发可复用的制品。
+**[Docker](../learn/docker.md)**　围绕镜像构建、分发和容器运行提供工具。客户端向守护进程发出操作请求，镜像仓库保存并分发可复用的制品。
 
 先从 Dockerfile 构建镜像，推到仓库，再在测试机拉取同一摘要启动。环境差异通过配置和挂载传入。
 
@@ -94,7 +94,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[镜像（Image）](02-docker/README.md#learn-c0206)**　容器启动所用的只读文件系统层和运行配置。镜像层可以复用，运行实例另有自身状态，镜像可通过标签或内容摘要引用。
+**[镜像（Image）](../learn/image.md)**　容器启动所用的只读文件系统层和运行配置。镜像层可以复用，运行实例另有自身状态，镜像可通过标签或内容摘要引用。
 
 今天和明天拉取同一 `stable` 标签可能得到不同制品。按相同摘要拉取，能明确指向特定镜像内容。
 
@@ -109,7 +109,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Namespaces（Linux 命名空间）](02-docker/README.md#learn-c0207)**　将特定全局资源的可见视图分隔开。PID、网络和挂载命名空间分别影响可见进程、网络栈和挂载点等。
+**[Namespaces（Linux 命名空间）](../learn/namespaces.md)**　将特定全局资源的可见视图分隔开。PID、网络和挂载命名空间分别影响可见进程、网络栈和挂载点等。
 
 两个使用独立网络命名空间的容器都能在内部监听 8080。对外映射到同一宿主地址时，需要不同宿主端口或统一入口代理。
 
@@ -124,7 +124,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[cgroups（Control Groups）](02-docker/README.md#learn-c0208)**　Linux 内核按层级组织进程，并通过控制器统计、分配和限制 CPU、内存等资源。子组受到祖先组约束。
+**[cgroups（Control Groups）](../learn/cgroups.md)**　Linux 内核按层级组织进程，并通过控制器统计、分配和限制 CPU、内存等资源。子组受到祖先组约束。
 
 在 cgroup v2 下，`cpu.max` 可限制周期内的 CPU 时间预算，`memory.max` 设置内存硬上限。持续内存压力可能触发组内 OOM。
 
@@ -143,7 +143,7 @@ CPU 权重影响竞争时的比例，配额约束总预算。资源限制与进�
 <details>
 <summary>展开核对</summary>
 
-**[容器编排（Container Orchestration）](03-kubernetes/README.md#learn-c0301)**　跨主机协调容器工作负载的部署、调度、扩缩、网络与恢复。编排系统根据可用资源和约束安排运行位置，并跟踪运行状态。
+**[容器编排（Container Orchestration）](../learn/orchestration.md)**　跨主机协调容器工作负载的部署、调度、扩缩、网络与恢复。编排系统根据可用资源和约束安排运行位置，并跟踪运行状态。
 
 目录服务需要三个副本并尽量分散到不同节点。节点失效后，可由控制器补建副本并重新安排运行位置。
 
@@ -158,7 +158,7 @@ CPU 权重影响竞争时的比例，配额约束总预算。资源限制与进�
 <details>
 <summary>展开核对</summary>
 
-**[Kubernetes（K8s）](03-kubernetes/README.md#learn-c0302)**　通过 API 对象管理集群。控制平面保存目标并协调调度，节点上的 kubelet 配合容器运行时维护分配给本节点的 Pod。
+**[Kubernetes（K8s）](../learn/kubernetes.md)**　通过 API 对象管理集群。控制平面保存目标并协调调度，节点上的 kubelet 配合容器运行时维护分配给本节点的 Pod。
 
 Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod 提供稳定入口。替换 Pod 时客户端仍可使用这个服务名。
 
@@ -173,7 +173,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[声明式管理（Declarative）](03-kubernetes/README.md#learn-c0303)**　在配置里描述希望保持的目标状态，系统比较实际状态并选择必要动作。配置版本可参与评审、差异分析和回退。
+**[声明式管理（Declarative）](../learn/declarative.md)**　在配置里描述希望保持的目标状态，系统比较实际状态并选择必要动作。配置版本可参与评审、差异分析和回退。
 
 将 Deployment 的 `spec.replicas` 从 2 改为 3，重复提交目标仍是 3。若每次都命令“再启动一个”，重复运行会继续增加。
 
@@ -188,7 +188,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[控制循环（Control Loop）](03-kubernetes/README.md#learn-c0304)**　控制器持续观察当前状态，对照期望值执行调谐，再观察动作产生的结果。多个控制器协作，逐步消除差距。
+**[控制循环（Control Loop）](../learn/control-loop.md)**　控制器持续观察当前状态，对照期望值执行调谐，再观察动作产生的结果。多个控制器协作，逐步消除差距。
 
 期望 3 个副本，现有 2 个，ReplicaSet 控制器请求创建一个 Pod。调度器选择节点，节点启动容器，就绪探测决定是否接收常规流量。
 
@@ -203,7 +203,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[Pod 与就绪探测（Readiness Probe）](03-kubernetes/README.md#learn-c0305)**　同一 Pod 内的容器共享网络和可选卷。就绪探测向平台报告应用能否接收流量，存活探测用于判断是否需要重启容器。
+**[Pod 与就绪探测（Readiness Probe）](../learn/pod-readiness.md)**　同一 Pod 内的容器共享网络和可选卷。就绪探测向平台报告应用能否接收流量，存活探测用于判断是否需要重启容器。
 
 书目应用还在加载索引时进程已经运行，先让就绪探测失败，加载完成才接入常规 Service 流量。
 
@@ -222,7 +222,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[PouchContainer](04-pouch/README.md#learn-c0209)**　阿里开源的容器引擎项目，提供容器与镜像管理能力，项目材料讨论富容器、运行时和与编排系统的集成。
+**[PouchContainer](../learn/pouchcontainer.md)**　阿里开源的容器引擎项目，提供容器与镜像管理能力，项目材料讨论富容器、运行时和与编排系统的集成。
 
 读旧系统架构图时，将 Pouch 放在节点侧，区分上层调度决策、容器引擎对生命周期的管理和底层实际执行。
 
@@ -241,7 +241,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[基础设施即代码（IaC）](05-iac/README.md#learn-c0501)**　将环境资源和配置写成可版本化、可检查、可重复执行的定义，利用自动化减少手工配置差异，并让变更有可追溯的依据。
+**[基础设施即代码（IaC）](../learn/iac.md)**　将环境资源和配置写成可版本化、可检查、可重复执行的定义，利用自动化减少手工配置差异，并让变更有可追溯的依据。
 
 网络、实例和负载均衡配置一起评审。重建测试环境时复用同一套定义，显式传入容量、区域等差异。
 
@@ -256,7 +256,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[Terraform](05-iac/README.md#learn-c0502)**　通过提供程序调用资源 API，用状态将配置地址与实际对象关联。plan 计算拟议变更，apply 执行经确认的变更。
+**[Terraform](../learn/terraform.md)**　通过提供程序调用资源 API，用状态将配置地址与实际对象关联。plan 计算拟议变更，apply 执行经确认的变更。
 
 把实例数量从 2 改为 3，先查计划是否只新增一台。若计划要求替换数据库，应暂停并核对引起替换的属性。
 
@@ -271,7 +271,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[Ansible](05-iac/README.md#learn-c0503)**　用 inventory 组织目标主机，以 playbook 编排任务，通过模块把软件包、文件或服务调整到目标状态。许多模块支持幂等操作。
+**[Ansible](../learn/ansible.md)**　用 inventory 组织目标主机，以 playbook 编排任务，通过模块把软件包、文件或服务调整到目标状态。许多模块支持幂等操作。
 
 将一份站点配置分发到三台机器。让文件变化时才触发 handler 重载服务，第二次用相同输入执行通常无需再次重载。
 
@@ -290,7 +290,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[Serverless（无服务器）](06-serverless/README.md#learn-c0601)**　平台承担底层服务器供应、容量调度与部分运行维护，开发者围绕托管服务或代码单元交付功能。具体计费与伸缩规则视产品而定。
+**[Serverless（无服务器）](../learn/serverless.md)**　平台承担底层服务器供应、容量调度与部分运行维护，开发者围绕托管服务或代码单元交付功能。具体计费与伸缩规则视产品而定。
 
 封面上传后触发处理，空闲期间无需手工维护一组专用工作机。团队仍负责超时、错误处理、数据权限和预算。
 
@@ -305,7 +305,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[FaaS（Function as a Service）](06-serverless/README.md#learn-c0602)**　以函数作为部署执行单元，平台按事件调用用户代码，负责安排执行环境和伸缩。调用可能重试，运行环境也可能被回收或复用。
+**[FaaS（Function as a Service）](../learn/faas.md)**　以函数作为部署执行单元，平台按事件调用用户代码，负责安排执行环境和伸缩。调用可能重试，运行环境也可能被回收或复用。
 
 对象新增事件触发缩略图生成。用源对象版本和尺寸组成输出标识，处理相同事件两次仍只得到同一份目标结果。
 
@@ -320,7 +320,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[BaaS（Backend as a Service）](06-serverless/README.md#learn-c0603)**　托管平台通过 SDK 或 API 直接提供认证、数据库、对象存储等后端能力。应用配置数据模型与访问规则，必要时再补充自定义服务。
+**[BaaS（Backend as a Service）](../learn/baas.md)**　托管平台通过 SDK 或 API 直接提供认证、数据库、对象存储等后端能力。应用配置数据模型与访问规则，必要时再补充自定义服务。
 
 读书应用调用 Firebase Authentication 登录，用 Firestore 保存私人书单。安全规则依据认证身份限制每个人可读写的文档。
 
@@ -339,7 +339,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[边缘计算（Edge Computing）](07-edge/README.md#learn-c0604)**　在靠近用户或数据产生位置的节点执行部分计算，减少到中心区域的往返。适合短路径判断、响应改写或局部处理。
+**[边缘计算（Edge Computing）](../learn/edge-computing.md)**　在靠近用户或数据产生位置的节点执行部分计算，减少到中心区域的往返。适合短路径判断、响应改写或局部处理。
 
 边缘函数读取语言偏好，把访客导向对应的公共目录版本。若每个请求仍跨洲访问中心数据库，端到端延迟仍受远程读取制约。
 
@@ -354,7 +354,7 @@ Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod
 <details>
 <summary>展开核对</summary>
 
-**[CDN（Content Delivery Network）](07-edge/README.md#learn-c0605)**　通过分布式边缘节点交付内容。满足缓存条件的请求命中可用副本后就近返回，未命中则按配置访问上级缓存或源站。
+**[CDN（Content Delivery Network）](../learn/cdn.md)**　通过分布式边缘节点交付内容。满足缓存条件的请求命中可用副本后就近返回，未命中则按配置访问上级缓存或源站。
 
 封面采用带版本的文件名，公开内容可以长期缓存。替换封面时更新文件名，让页面引用新 URL，减少旧图残留。
 

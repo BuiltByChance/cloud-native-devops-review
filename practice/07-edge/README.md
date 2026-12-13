@@ -1,6 +1,6 @@
 # 07　在边缘缓存不同语言的书目，隔离会员请求
 
-[← 上一章](../06-serverless/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-serverless/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
 
 **验收目标**　能设计缓存键和绕过条件，写出边缘请求处理程序，用响应与回源次数证明公共缓存没有混入会员结果。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-c0604"></a><a id="learn-c0605"></a>
+
+**先读懂这一步**　[边缘计算](../../learn/edge-computing.md)　·　[CDN](../../learn/cdn.md)
 
 <details>
 <summary>先修回顾与原始资料 · 边缘计算 / CDN</summary>
@@ -186,4 +188,4 @@ try {
 
 ---
 
-[← 上一章](../06-serverless/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-serverless/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)

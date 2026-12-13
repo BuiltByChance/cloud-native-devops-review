@@ -1,6 +1,6 @@
 # 06　给书目做一个无服务器查询入口和受权限保护的个人书单
 
-[← 上一章](../05-iac/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-edge/README.md)
+[← 上一章](../05-iac/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-edge/README.md)
 
 **验收目标**　能实现 HTTP API 的 Lambda 事件处理器，给客户端直连的托管数据编写访问规则，并用三种身份做正反测试。
 
@@ -21,6 +21,8 @@
 ## 先拆职责
 
 <a id="learn-c0601"></a><a id="learn-c0602"></a>
+
+**先读懂这一步**　[Serverless](../../learn/serverless.md)　·　[FaaS](../../learn/faas.md)
 
 <details>
 <summary>先修回顾与原始资料 · Serverless / FaaS</summary>
@@ -102,6 +104,8 @@ if __name__ == "__main__":
 ## B　验证个人书单的权限与格式
 
 <a id="learn-c0603"></a>
+
+**先读懂这一步**　[BaaS](../../learn/baas.md)
 
 <details>
 <summary>先修回顾与原始资料 · BaaS</summary>
@@ -249,4 +253,4 @@ try {
 
 ---
 
-[← 上一章](../05-iac/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-edge/README.md)
+[← 上一章](../05-iac/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-edge/README.md)

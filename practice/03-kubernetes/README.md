@@ -1,6 +1,6 @@
 # 03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测
 
-[← 上一章](../02-docker/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-pouch/README.md)
+[← 上一章](../02-docker/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-pouch/README.md)
 
 **验收目标**　能从 Deployment、Pod 和 EndpointSlice 定位一次发布故障，验证旧版本仍可服务，完成回滚和副本补齐。
 
@@ -16,6 +16,8 @@
 ## 先把对象关系串起来
 
 <a id="learn-c0301"></a><a id="learn-c0302"></a><a id="learn-c0303"></a>
+
+**先读懂这一步**　[容器编排](../../learn/orchestration.md)　·　[Kubernetes](../../learn/kubernetes.md)　·　[声明式管理](../../learn/declarative.md)
 
 <details>
 <summary>先修回顾与原始资料 · 容器编排 / Kubernetes / 声明式管理</summary>
@@ -123,6 +125,8 @@ spec:
 ## 第一次 apply，观察目标逐步实现
 
 <a id="learn-c0304"></a><a id="learn-c0305"></a>
+
+**先读懂这一步**　[控制循环](../../learn/control-loop.md)　·　[Pod 与就绪探测](../../learn/pod-readiness.md)
 
 <details>
 <summary>先修回顾与原始资料 · 控制循环 / Pod 与就绪探测</summary>
@@ -278,4 +282,4 @@ bookctl get pods -l app=shelf -w
 
 ---
 
-[← 上一章](../02-docker/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-pouch/README.md)
+[← 上一章](../02-docker/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-pouch/README.md)

@@ -1,6 +1,6 @@
 # 04　PouchContainer 从一条 ps 命令读懂客户端与守护进程
 
-[← 上一章](../03-kubernetes/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-iac/README.md)
+[← 上一章](../03-kubernetes/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-iac/README.md)
 
 **验收目标**　能在隔离环境构建客户端，解释 ps 与 ps -a 的请求差异，读懂旧项目里的镜像、容器和运行时操作。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-c0209"></a>
+
+**先读懂这一步**　[PouchContainer](../../learn/pouchcontainer.md)
 
 <details>
 <summary>先修回顾与原始资料 · PouchContainer</summary>
@@ -143,4 +145,4 @@ with TemporaryDirectory() as folder:
 
 ---
 
-[← 上一章](../03-kubernetes/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-iac/README.md)
+[← 上一章](../03-kubernetes/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-iac/README.md)
