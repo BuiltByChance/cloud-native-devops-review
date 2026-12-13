@@ -8,7 +8,9 @@
 
 ## 依赖管理（Dependency Management）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0801)
+**第一次学**　[依赖管理，别人发来的项目为什么不能直接运行](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/dependency-management.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0801)
 
 依赖管理负责声明项目需要哪些外部组件、允许哪些版本、怎样解析间接依赖并重建安装结果。清单表达需求，包管理器计算实际依赖关系。
 
@@ -24,7 +26,9 @@
 
 ## 第三方库（Third-party Library）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0802)
+**第一次学**　[第三方库，把书名格式化和终端着色分开](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/third-party-library.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0802)
 
 第三方库是由项目之外的维护者提供、供程序调用的可复用代码。一个包可以分发库，也可以只是命令行工具。选用时要核对公开接口、运行环境和维护状况。
 
@@ -40,7 +44,9 @@
 
 ## 直接依赖与传递依赖（Direct / Transitive Dependencies）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0803)
+**第一次学**　[直接依赖与传递依赖，只写两个名字为什么装来七个包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/transitive-dependencies.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0803)
 
 项目自己声明的组件是直接依赖，由这些组件继续引入的包是传递依赖。依赖关系构成有向图，同一个包可能经由多条路径被引入。
 
@@ -56,7 +62,9 @@
 
 ## 运行时依赖与开发依赖（dependencies / devDependencies）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0804)
+**第一次学**　[运行依赖与开发依赖，为什么能启动却跑不了测试](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/production-dev-dependencies.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0804)
 
 在 npm 应用中，运行阶段需要的包通常放入 `dependencies`，仅构建、测试或检查代码时使用的包通常列入 `devDependencies`。
 
@@ -72,7 +80,9 @@
 
 ## 语义化版本与版本范围（SemVer）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0805)
+**第一次学**　[语义化版本，^ 和 ~ 让哪些更新进得来](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/semver.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0805)
 
 语义化版本通过主版本、次版本和修订号表达公开接口的兼容性变化。npm 的范围语法进一步规定安装时允许选择哪些版本。
 
@@ -88,7 +98,9 @@
 
 ## 锁文件（Lockfile）
 
-**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0806)
+**第一次学**　[锁文件，清单允许多个版本，另一台电脑怎样拿到这一次的组合](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/lockfile.md)
+
+**边做边看**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0806)
 
 npm 的 `package-lock.json` 记录实际解析出的依赖树，包括直接和间接包的具体版本等信息。将它与清单一起提交，团队就能审阅版本变化并复现安装。
 

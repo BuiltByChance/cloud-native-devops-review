@@ -1,6 +1,8 @@
 # 用 Go 写一个会先预热再就绪的程序，认清变量、返回值和分支
 
-[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[下一篇 →](numbers.md)
+[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](numbers.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-duration)
 
 运行中的书目服务需要一点时间准备。先让它只计算「现在能不能接新请求」，暂时不连网络。准备 [Go](https://go.dev/doc/install) 1.22 或更高版本，确认终端中 `go version` 能给出版本。在空目录保存下面的代码为 `ready.go`，运行 `go run ready.go`。
 
@@ -76,4 +78,4 @@ func main() {
 
 ---
 
-[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[下一篇 →](numbers.md)
+[先猜结果，再一步步核对](../walk.md#walk-duration)　·　[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](numbers.md)

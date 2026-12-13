@@ -8,7 +8,9 @@
 
 ## Web 服务器（Web Server）
 
-**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0101)
+**第一次学**　[Web 服务器怎样从一个地址找到磁盘上的文件](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/web-server.md)
+
+**边做边看**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0101)
 
 在网络上接收 HTTP 请求并返回响应的软件，也可指承载它的机器。既能直接提供静态文件，也能把动态请求交给其他程序。
 
@@ -24,7 +26,9 @@
 
 ## NGINX（Nginx）
 
-**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0102)
+**第一次学**　[NGINX 从只回一句话，做到同一端口既能打开网页又能查库存](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/nginx.md)
+
+**边做边看**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0102)
 
 主进程管理配置与工作进程，工作进程以事件驱动方式处理连接。HTTP 配置可按主机与路径选择文件服务、代理等行为。
 
@@ -40,7 +44,9 @@
 
 ## 反向代理（Reverse Proxy）
 
-**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0103)
+**第一次学**　[反向代理为什么可以让浏览器访问 8416，实际查书的却是 8411](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/reverse-proxy.md)
+
+**边做边看**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0103)
 
 代理代表服务端接收外部请求，选定上游后转发，再把响应送回客户端。它可以统一处理 TLS、路由、缓冲与头部传递。
 
@@ -56,7 +62,9 @@
 
 ## 负载均衡（Load Balancing）
 
-**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0104)
+**第一次学**　[负载均衡把 12 次查询分给 A、B，怎样知道它真的生效](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/load-balancing.md)
+
+**边做边看**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0104)
 
 在多个可用实例之间分配流量。可按轮询、权重或活跃连接等选择上游，目的在于分担处理压力并容纳实例变化。
 
@@ -72,7 +80,9 @@
 
 ## Caddy
 
-**实战讲解**　[11.06　Caddy 用互斥的处理分支划分静态文件和 API](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#learn-c0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#try-c0105)
+**第一次学**　[Caddy 用两个 handle 分清静态文件和要转发的库存](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/caddy.md)
+
+**边做边看**　[11.06　Caddy 用互斥的处理分支划分静态文件和 API](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#learn-c0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#try-c0105)
 
 支持自动 HTTPS 的 Web 服务器。为符合条件的站点管理证书和续期，并通常建立从 HTTP 到 HTTPS 的重定向。
 
@@ -88,7 +98,9 @@
 
 ## LiteSpeed Web Server
 
-**实战讲解**　[11.07　LiteSpeed Web Server 给练习虚拟主机接入库存后端](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#learn-c0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#try-c0106)
+**第一次学**　[LiteSpeed Web Server 怎样把一个网站里的 /stock/ 交给后端](https://github.com/BuiltByChance/distributed-services-practice/blob/main/learn/litespeed.md)
+
+**边做边看**　[11.07　LiteSpeed Web Server 给练习虚拟主机接入库存后端](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#learn-c0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#try-c0106)
 
 面向网站托管的 Web 服务器，商业版提供与 Apache 配置兼容的能力，可配合 PHP 处理器、控制面板和页面缓存工作。
 

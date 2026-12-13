@@ -8,7 +8,9 @@
 
 ## 容器编排（Container Orchestration）
 
-**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0301)
+**第一次学**　[容器编排，已经拿到能运行的镜像，还要解决哪几件事](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/orchestration.md)
+
+**边做边看**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0301)
 
 跨主机协调容器工作负载的部署、调度、扩缩、网络与恢复。编排系统根据可用资源和约束安排运行位置，并跟踪运行状态。
 
@@ -24,7 +26,9 @@
 
 ## Kubernetes（K8s）
 
-**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0302)
+**第一次学**　[Kubernetes 从两个书目副本出发，修复一次卡住的滚动发布](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/kubernetes.md)
+
+**边做边看**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0302)
 
 通过 API 对象管理集群。控制平面保存目标并协调调度，节点上的 kubelet 配合容器运行时维护分配给本节点的 Pod。
 
@@ -40,7 +44,9 @@
 
 ## 声明式管理（Declarative）
 
-**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0303)
+**第一次学**　[声明式管理，把「再开两个」改写为「最后要有两个」](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/declarative.md)
+
+**边做边看**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0303)
 
 在配置里描述希望保持的目标状态，系统比较实际状态并选择必要动作。配置版本可参与评审、差异分析和回退。
 
@@ -56,7 +62,9 @@
 
 ## 控制循环（Control Loop）
 
-**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0304)
+**第一次学**　[控制循环，目标只交一次，实例为什么消失后还会补回来](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/control-loop.md)
+
+**边做边看**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0304)
 
 控制器持续观察当前状态，对照期望值执行调谐，再观察动作产生的结果。多个控制器协作，逐步消除差距。
 
@@ -72,7 +80,9 @@
 
 ## Pod 与就绪探测（Readiness Probe）
 
-**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0305)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0305)
+**第一次学**　[Pod 已经 Running，为什么还不能接请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/pod-readiness.md)
+
+**边做边看**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0305)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0305)
 
 同一 Pod 内的容器共享网络和可选卷。就绪探测向平台报告应用能否接收流量，存活探测用于判断是否需要重启容器。
 

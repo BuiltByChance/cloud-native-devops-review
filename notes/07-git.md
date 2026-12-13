@@ -8,7 +8,9 @@
 
 ## 版本控制系统（VCS，Version Control System）
 
-**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0701)
+**第一次学**　[版本控制，到底要记住文件的哪几件事](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/version-control.md)
+
+**边做边看**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0701)
 
 VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动并恢复旧内容。记录单元可以是单个文件修订，也可以是项目的一次提交。
 
@@ -24,7 +26,9 @@ VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动�
 
 ## 本地版本控制（Local VCS）
 
-**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0702)
+**第一次学**　[本地版本控制，工作文件消失后还能找回哪一版](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/local-vcs.md)
+
+**边做边看**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0702)
 
 本地版本控制把文件的多次修订组织在本机历史库中，使用修订标识取回某一版，适合单人跟踪配置文件或文稿的演变。
 
@@ -40,7 +44,9 @@ VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动�
 
 ## SCCS（Source Code Control System）
 
-**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0703)
+**第一次学**　[SCCS 在改书名以前登记编辑，在改完以后交回修订](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/sccs.md)
+
+**边做边看**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0703)
 
 SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，用 SID 标识修订。`get` 可取出特定版本，`delta` 可把编辑结果记入历史。
 
@@ -56,7 +62,9 @@ SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，
 
 ## RCS（Revision Control System）
 
-**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0704)
+**第一次学**　[RCS 一份存档、一个工作文件和一把编辑锁](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/rcs.md)
+
+**边做边看**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0704)
 
 RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co` 检出工作文件，`ci` 签入新修订，严格锁定模式可协调针对同一修订的修改。
 
@@ -72,7 +80,9 @@ RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co`
 
 ## 集中式版本控制（CVCS，Centralized VCS）
 
-**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0705)
+**第一次学**　[集中式版本控制，作者提交了，校对为什么还看不到](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/centralized-vcs.md)
+
+**边做边看**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0705)
 
 团队共享一个权威版本库，各自在工作副本编辑，通过更新取得其他人的修改，通过提交把自己的更改写入中央历史。CVS 和 Subversion 是常见例子。
 
@@ -88,7 +98,9 @@ RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co`
 
 ## CVS（Concurrent Versions System）
 
-**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0706)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0706)
+**第一次学**　[CVS 一个中央仓库、两份工作副本和一张发行标签](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/cvs.md)
+
+**边做边看**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0706)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0706)
 
 CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更新合并仓库中的修改。它为文件分别维护修订号，可使用标签标出一组发布版本。
 
@@ -104,7 +116,9 @@ CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更�
 
 ## Apache Subversion（SVN）
 
-**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0707)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0707)
+**第一次学**　[SVN 用一个修订号交付两份文件，再解决一次过期提交](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/subversion.md)
+
+**边做边看**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0707)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0707)
 
 SVN 使用集中式版本库，成功提交后整个版本库树形成一个新修订号。一次提交涉及多个文件时，这些改动作为一组被接受或拒绝。
 
@@ -120,7 +134,9 @@ SVN 使用集中式版本库，成功提交后整个版本库树形成一个新�
 
 ## 分布式版本控制（DVCS，Distributed VCS）
 
-**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0708)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0708)
+**第一次学**　[分布式版本控制，两个人都能离线提交，下一次见面会怎样](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/distributed-vcs.md)
+
+**边做边看**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0708)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0708)
 
 分布式版本控制允许多个仓库各自形成历史，再通过仓库间同步交换提交。常规完整克隆在本地保留历史，许多操作无需连接远端。
 
@@ -136,7 +152,9 @@ SVN 使用集中式版本库，成功提交后整个版本库树形成一个新�
 
 ## BitKeeper
 
-**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0709)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0709)
+**第一次学**　[BitKeeper 为什么改了文件还要再记录一个变更集](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/bitkeeper.md)
+
+**边做边看**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0709)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0709)
 
 BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克隆仓库并通过推拉交换变更。Linux 内核项目从 2002 年开始用它协调开发。
 
@@ -152,7 +170,9 @@ BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克�
 
 ## Linus Torvalds
 
-**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0710)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0710)
+**第一次学**　[Linus Torvalds 和 Git，为什么内核协作会需要另一种工作方式](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/linus-torvalds.md)
+
+**边做边看**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0710)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0710)
 
 Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper 的合作发生变化，他发起 Git 开发，希望支撑大型项目快速、分布式的并行协作。
 
@@ -168,7 +188,9 @@ Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper
 
 ## Git
 
-**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0711)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0711)
+**第一次学**　[Git 一次 add 到底存了什么，为什么提交后还有改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/git.md)
+
+**边做边看**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0711)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0711)
 
 Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录下次普通提交将使用的内容，本地仓库保存提交及其关联对象。
 
@@ -184,7 +206,9 @@ Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录�
 
 ## 分支（Branch）
 
-**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0712)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0712)
+**第一次学**　[Git 分支，把版次和编号合到一起，亲手解决同一行冲突](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/branches.md)
+
+**边做边看**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0712)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0712)
 
 Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前分支，在这个分支上创建提交时，分支前进到新提交。
 
@@ -200,7 +224,9 @@ Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前�
 
 ## 代码托管平台与 GitHub
 
-**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0713)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0713)
+**第一次学**　[GitHub 从本地提交到别人能评审的改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/github.md)
+
+**边做边看**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0713)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0713)
 
 GitHub 托管 Git 仓库，并围绕分支提供拉取请求（Pull Request）、评审和问题跟踪。团队可以通过拉取请求讨论差异，检查完成后再合并到目标分支。
 

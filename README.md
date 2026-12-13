@@ -2,7 +2,9 @@
 
 先弄清一个程序怎样启动、要哪些文件和资源，再追踪怎样复制它、分配工作以及在退出后恢复服务。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　虚拟机开机时，究竟是哪一个系统在启动](learn/virtual-machine.md)　·　[全部 22 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　虚拟机开机时，究竟是哪一个系统在启动](learn/virtual-machine.md)　·　[全部 22 篇讲解](learn/README.md)
+
+**短路线**　[让一个镜像启动成可访问的服务](learn/README.md)　先核对程序是否会一直运行，再分别指出容器里的端口和浏览器使用的端口。
 
 以一个可以预热、探测和替换的书目服务为主线。先启动自己的 Linux 来宾，再构建一份最小镜像，用同一镜像验证 Kubernetes 的副本与流量。最后让配置可以复现，练习函数、个人书单权限和边缘缓存。
 

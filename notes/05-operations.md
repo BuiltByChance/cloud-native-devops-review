@@ -8,7 +8,9 @@
 
 ## 基础设施即代码（IaC）
 
-**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0501)
+**第一次学**　[基础设施即代码，从「请再开一份」改成可检查的变更](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/iac.md)
+
+**边做边看**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0501)
 
 将环境资源和配置写成可版本化、可检查、可重复执行的定义，利用自动化减少手工配置差异，并让变更有可追溯的依据。
 
@@ -24,7 +26,9 @@
 
 ## Terraform
 
-**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0502)
+**第一次学**　[Terraform 读懂一份 main.tf，先预览再应用](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/terraform.md)
+
+**边做边看**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0502)
 
 通过提供程序调用资源 API，用状态将配置地址与实际对象关联。plan 计算拟议变更，apply 执行经确认的变更。
 
@@ -40,7 +44,9 @@
 
 ## Ansible
 
-**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0503)
+**第一次学**　[Ansible 把三个值写进文件，为什么第二次没有改动](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/ansible.md)
+
+**边做边看**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0503)
 
 用 inventory 组织目标主机，以 playbook 编排任务，通过模块把软件包、文件或服务调整到目标状态。许多模块支持幂等操作。
 
@@ -56,7 +62,9 @@
 
 ## 监控（Monitoring）
 
-**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0504)
+**第一次学**　[监控，从四次查书中数出一次失败和一次等待](https://github.com/BuiltByChance/observability-practice/blob/main/learn/monitoring.md)
+
+**边做边看**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0504)
 
 持续收集并检查系统行为，围绕已知风险设置指标、阈值与告警。关注用户是否能完成操作，以及故障持续多久。
 
@@ -72,7 +80,9 @@
 
 ## 可观测性（Observability）
 
-**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0505)
+**第一次学**　[可观测性，查出最慢的请求和失败的请求是不是同一次](https://github.com/BuiltByChance/observability-practice/blob/main/learn/observability.md)
+
+**边做边看**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0505)
 
 通过系统对外产生的信号推断内部行为。指标展示范围，日志记录事件细节，追踪连接同一次请求经过的服务和耗时。
 
@@ -88,7 +98,9 @@
 
 ## Prometheus
 
-**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0506)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0506)
+**第一次学**　[Prometheus 从一行数字写到能区分两种故障的查询](https://github.com/BuiltByChance/observability-practice/blob/main/learn/prometheus.md)
+
+**边做边看**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0506)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0506)
 
 按指标名和标签组织时间序列，常通过定期抓取端点采样，使用 PromQL 查询、聚合与生成告警规则。
 
@@ -104,7 +116,9 @@
 
 ## Grafana
 
-**实战讲解**　[17.02　Grafana 把错误比例、延迟和采集状态放在同一屏](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#learn-c0507)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#try-c0507)
+**第一次学**　[Grafana 做一张查书仪表盘，读懂 25% 和 420 毫秒](https://github.com/BuiltByChance/observability-practice/blob/main/learn/grafana.md)
+
+**边做边看**　[17.02　Grafana 把错误比例、延迟和采集状态放在同一屏](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#learn-c0507)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#try-c0507)
 
 用数据源查询、面板和仪表盘组织指标、日志等视图，可通过变量和统一时间范围对照多个维度的变化。
 
@@ -120,7 +134,9 @@
 
 ## 日志聚合（Log Aggregation）
 
-**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0508)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0508)
+**第一次学**　[日志聚合，先从两份文件找齐一个请求的线索](https://github.com/BuiltByChance/observability-practice/blob/main/learn/log-aggregation.md)
+
+**边做边看**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0508)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0508)
 
 从不同主机与容器集中收集事件，统一字段、时间和来源，再存入可查询的系统。查询不再依赖原始机器一直存在。
 
@@ -136,7 +152,9 @@
 
 ## ELK Stack
 
-**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0509)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0509)
+**第一次学**　[ELK 让一条日志经过采集、检索、界面三个环节](https://github.com/BuiltByChance/observability-practice/blob/main/learn/elk-stack.md)
+
+**边做边看**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0509)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0509)
 
 经典组合包括 Elasticsearch、Logstash、Kibana。常见流向为 Logstash 接入和处理事件，Elasticsearch 存储索引，Kibana 查询展示。
 
@@ -152,7 +170,9 @@
 
 ## Elasticsearch 日志索引
 
-**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0510)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0510)
+**第一次学**　[Elasticsearch 日志索引，先定字段，再找最慢和失败](https://github.com/BuiltByChance/observability-practice/blob/main/learn/elasticsearch-logs.md)
+
+**边做边看**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0510)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0510)
 
 把结构化事件作为文档建立索引，字段映射决定可执行的搜索、排序与聚合方式。时间序列日志也可组织为数据流。
 
@@ -168,7 +188,9 @@
 
 ## Logstash
 
-**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0511)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0511)
+**第一次学**　[Logstash 把一行文本洗成能入库的事件](https://github.com/BuiltByChance/observability-practice/blob/main/learn/logstash.md)
+
+**边做边看**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0511)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0511)
 
 事件管道通常由输入、过滤和输出组成，可从多种来源读取日志，提取字段、转换类型并发送到目标系统。
 
@@ -184,7 +206,9 @@
 
 ## Kibana
 
-**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0512)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0512)
+**第一次学**　[Kibana 用三次筛选核对一次“慢且失败”的猜测](https://github.com/BuiltByChance/observability-practice/blob/main/learn/kibana.md)
+
+**边做边看**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0512)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0512)
 
 面向 Elasticsearch 数据的探索、分析与可视化界面，可在 Discover 核对原始文档，再用仪表盘把查询组织为可复用视图。
 
@@ -200,7 +224,9 @@
 
 ## EFK Stack
 
-**实战讲解**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0513)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0513)
+**第一次学**　[EFK 把读完一份文件换成持续接收新行](https://github.com/BuiltByChance/observability-practice/blob/main/learn/efk-stack.md)
+
+**边做边看**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0513)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0513)
 
 由 Elasticsearch、Fluentd、Kibana 组成的日志方案。Fluentd 常部署在节点侧，采集并丰富容器日志，再交给 Elasticsearch。
 
@@ -216,7 +242,9 @@
 
 ## Fluentd
 
-**实战讲解**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0514)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0514)
+**第一次学**　[Fluentd 追踪一条追加的日志，分清读到和送达](https://github.com/BuiltByChance/observability-practice/blob/main/learn/fluentd.md)
+
+**边做边看**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0514)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0514)
 
 通过输入、过滤、标签路由、缓冲和输出插件组织事件流，常用于统一多个日志来源并转发到不同目的地。
 

@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/04-pouch/README.md)　·　[独立练习](../practice/04-pouch/README.md#try-c0209)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)
 
 **需要时回看**　[Docker](docker.md)
 

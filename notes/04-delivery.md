@@ -8,7 +8,9 @@
 
 ## DevOps
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0401)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0401)
+**第一次学**　[DevOps 一行书名从提交到读者看见，中间谁来负责](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/devops.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0401)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0401)
 
 开发、运维等角色共同承担交付和运行结果，通过自动化、测量、反馈与协作缩短从修改到验证的时间。
 
@@ -24,7 +26,9 @@
 
 ## 筒仓效应（Silo Effect）
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0402)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0402)
+**第一次学**　[筒仓效应，为什么每一组都说成功，页面仍是旧的](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/silos.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0402)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0402)
 
 团队按职能独立优化、信息与责任停留在边界内，容易把问题推迟到移交环节才暴露，增加等待和反复沟通。
 
@@ -40,7 +44,9 @@
 
 ## CI/CD 工具链
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0403)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0403)
+**第一次学**　[CI/CD 工具链，把五条命令连成一条可检查的流程](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/cicd-toolchain.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0403)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0403)
 
 把版本事件、构建、验证、制品保存和发布串联起来。CI 关注尽早集成，CD 可能指持续交付，也可能指持续部署。
 
@@ -56,7 +62,9 @@
 
 ## 持续集成（Continuous Integration / CI）
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0404)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0404)
+**第一次学**　[持续集成，改坏一行代码，看哪一步先把它拦住](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/continuous-integration.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0404)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0404)
 
 频繁合并小批改动，通过自动构建与测试尽早验证改动能否和主线共同工作，快速把失败反馈给提交者。
 
@@ -72,7 +80,9 @@
 
 ## 持续交付（Continuous Delivery）
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0405)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0405)
+**第一次学**　[持续交付，先准备好一份随时可发的页面](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/continuous-delivery.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0405)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0405)
 
 自动将通过检查的变更准备到随时可发布的状态。生产上线可以由人工或业务决策触发，发布过程本身应可重复。
 
@@ -88,7 +98,9 @@
 
 ## 持续部署（Continuous Deployment）
 
-**实战讲解**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0406)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0406)
+**第一次学**　[持续部署，把最后一次人为点击换成能验证的放行条件](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/continuous-deployment.md)
+
+**边做边看**　[18.06　只构建一次，把验过的页面送到两个目录](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#learn-c0406)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/06-delivery/README.md#try-c0406)
 
 每个满足自动化质量门槛的变更都自动进入生产环境，无需逐次等待人工批准。可先灰度，再按指标扩大范围。
 
@@ -104,7 +116,9 @@
 
 ## Jenkins
 
-**实战讲解**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0407)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0407)
+**第一次学**　[Jenkins 读懂 Jenkinsfile，找到预览拿到的那份文件](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/jenkins.md)
+
+**边做边看**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0407)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0407)
 
 提供可扩展的自动化任务系统。把流水线放入 Jenkinsfile，按 stage 划分过程，由 agent 提供执行步骤所需的环境。
 
@@ -120,7 +134,9 @@
 
 ## GitLab CI/CD
 
-**实战讲解**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0408)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0408)
+**第一次学**　[GitLab CI/CD 写三个任务，让最后一个等人看完预览](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/gitlab-ci.md)
+
+**边做边看**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0408)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0408)
 
 在 `.gitlab-ci.yml` 描述作业、阶段、条件和依赖。Runner 执行作业，可用 needs 指明前置作业，让独立任务提前开始。
 
@@ -136,7 +152,9 @@
 
 ## GitHub Actions
 
-**实战讲解**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0409)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0409)
+**第一次学**　[GitHub Actions 从手动运行一次，到验证两个任务用的是同一份文件](https://github.com/BuiltByChance/git-cicd-practice/blob/main/learn/github-actions.md)
+
+**边做边看**　[18.07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#learn-c0409)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/07-pipelines/README.md#try-c0409)
 
 仓库在 `.github/workflows/` 中描述工作流。事件触发运行，job 分配到 runner，每个 job 内有按序执行的步骤。
 

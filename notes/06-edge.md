@@ -8,7 +8,9 @@
 
 ## Serverless（无服务器）
 
-**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0601)
+**第一次学**　[Serverless 让谁等请求，谁负责记住收藏](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/serverless.md)
+
+**边做边看**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0601)
 
 平台承担底层服务器供应、容量调度与部分运行维护，开发者围绕托管服务或代码单元交付功能。具体计费与伸缩规则视产品而定。
 
@@ -24,7 +26,9 @@
 
 ## FaaS（Function as a Service）
 
-**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0602)
+**第一次学**　[FaaS 亲手把一次查书请求交给 Python 函数](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/faas.md)
+
+**边做边看**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0602)
 
 以函数作为部署执行单元，平台按事件调用用户代码，负责安排执行环境和伸缩。调用可能重试，运行环境也可能被回收或复用。
 
@@ -40,7 +44,9 @@
 
 ## BaaS（Backend as a Service）
 
-**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0603)
+**第一次学**　[BaaS 让读者自己保存书单，谁来拒绝越权和错误数据](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/baas.md)
+
+**边做边看**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0603)
 
 托管平台通过 SDK 或 API 直接提供认证、数据库、对象存储等后端能力。应用配置数据模型与访问规则，必要时再补充自定义服务。
 
@@ -56,7 +62,9 @@
 
 ## 边缘计算（Edge Computing）
 
-**实战讲解**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0604)
+**第一次学**　[边缘计算，在请求到达源站前写一段判断](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/edge-computing.md)
+
+**边做边看**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0604)
 
 在靠近用户或数据产生位置的节点执行部分计算，减少到中心区域的往返。适合短路径判断、响应改写或局部处理。
 
@@ -72,7 +80,9 @@
 
 ## CDN（Content Delivery Network）
 
-**实战讲解**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0605)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0605)
+**第一次学**　[CDN 为什么第二次访问快了，换个语言又慢了](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/learn/cdn.md)
+
+**边做边看**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0605)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0605)
 
 通过分布式边缘节点交付内容。满足缓存条件的请求命中可用副本后就近返回，未命中则按配置访问上级缓存或源站。
 
