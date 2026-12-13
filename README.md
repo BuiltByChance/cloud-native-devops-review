@@ -6,9 +6,9 @@
 - 05 到 07 各自可运行，分别使用 Terraform 与 Ansible、Python 与 Firebase 模拟器、Node 与 Miniflare。无需开通付费云账号。
 - 假数据与临时练习环境用于观察行为。书中的单节点参数、缺少远程认证的本机示范和极小资源分配都不能直接用于真实部署。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**7 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 项综合验收**
+**7 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -17,6 +17,12 @@
 `python -m unittest -v test_handler.py`
 
 **通过条件**　本机处理器区分成功、参数错误、资源不存在和方法错误。此步无需云账户。
+
+## 改错挑战
+
+**[界面显示 2 个可用副本，为什么不能宣布发布完成](practice/challenge/README.md)**　读懂 Deployment 状态快照，用观察代次、修订进度和可用数量共同判断是否放行。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 6 项检查。
 
 ## 构建镜像、验证副本、声明基础设施并处理边缘请求
 
