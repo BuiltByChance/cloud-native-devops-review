@@ -43,7 +43,7 @@
 
 **[反向代理（Reverse Proxy）](notes/01-ingress.md#term-03)**　代理代表服务端接收外部请求，选定上游后转发，再把响应送回客户端。它可以统一处理 TLS、路由、缓冲与头部传递。
 
-在普通前缀 `location /api/` 下，`proxy_pass http://app/;` 将 `/api/books` 转为 `/books`；若写 `proxy_pass http://app;`，原请求路径通常保留。
+在普通前缀 `location /api/` 下，`proxy_pass http://app/;` 将 `/api/books` 转为 `/books`。若写 `proxy_pass http://app;`，原请求路径通常保留。
 
 有无 URI 会改变前缀替换规则。正则 location、变量或 rewrite 另有约束，不能只凭尾斜杠套用结论。
 
@@ -138,7 +138,7 @@ LiteSpeed Web Server 与 OpenLiteSpeed 在配置和功能上有差别。迁移�
 
 **[容器（Container）](notes/02-containers.md#term-04)**　普通 Linux 容器以受隔离和资源约束的进程运行应用，共享宿主内核，拥有独立的文件系统视图和可配置的网络等环境。
 
-同一镜像启动 A、B 两个容器。A 在自身可写层创建的文件，B 默认看不到；若挂载同一数据卷则可共享。
+同一镜像启动 A、B 两个容器。A 在自身可写层创建的文件，B 默认看不到。若挂载同一数据卷则可共享。
 
 停止后再启动同一容器通常保留可写层，删除并重建则不能依赖它。持久数据应放入卷或外部服务。
 
@@ -164,7 +164,7 @@ LiteSpeed Web Server 与 OpenLiteSpeed 在配置和功能上有差别。迁移�
 
 **[镜像（Image）](notes/02-containers.md#term-06)**　容器启动所用的只读文件系统层和运行配置。镜像层可以复用，运行实例另有自身状态，镜像可通过标签或内容摘要引用。
 
-今天和明天拉取同一 `stable` 标签可能得到不同制品；按相同摘要拉取，能明确指向特定镜像内容。
+今天和明天拉取同一 `stable` 标签可能得到不同制品。按相同摘要拉取，能明确指向特定镜像内容。
 
 可变标签不适合作为回滚的唯一依据。镜像本身也不包含外接数据卷、运行中的内存或外部数据库。
 
@@ -226,7 +226,7 @@ CPU 权重影响竞争时的比例，配额约束总预算。资源限制与进�
 
 </details>
 
-**03-02**　为什么应用互调更适合使用 Service 名称而不是某个 Pod 的地址？
+**03-02**　Pod 替换后地址可能改变，应用怎样靠 Service 名称继续调用？
 
 <details>
 <summary>展开核对</summary>

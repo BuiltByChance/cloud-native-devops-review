@@ -6,6 +6,18 @@
 
 **部分实测**　Python 事件处理器 6 组输入，Firestore 官方模拟器和 Firebase 规则测试 SDK。未创建 AWS 或 Firebase 云资源，未验证生产 IAM、冷启动、配额或计费
 
+<details>
+<summary>本章文件 · 6 份</summary>
+
+- [firebase.json](firebase.json)
+- [firestore.rules](firestore.rules)
+- [handler.py](handler.py)
+- [package.json](package.json)
+- [rules.test.mjs](rules.test.mjs)
+- [test_handler.py](test_handler.py)
+
+</details>
+
 ## 先拆职责
 
 <a id="learn-c0601"></a><a id="learn-c0602"></a>
@@ -15,11 +27,11 @@
 
 **Serverless（无服务器）**　平台承担底层服务器供应、容量调度与部分运行维护，开发者围绕托管服务或代码单元交付功能。具体计费与伸缩规则视产品而定。
 
-[AWS](https://aws.amazon.com/what-is/serverless-computing/)
+[AWS](https://aws.amazon.com/what-is/serverless-computing/)　·　[独立练习](#try-c0601)
 
 **FaaS（Function as a Service）**　以函数作为部署执行单元，平台按事件调用用户代码，负责安排执行环境和伸缩。调用可能重试，运行环境也可能被回收或复用。
 
-[AWS 文档 · 1](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
+[AWS 文档 · 1](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)　·　[独立练习](#try-c0602)
 
 </details>
 
@@ -96,7 +108,7 @@ if __name__ == "__main__":
 
 **BaaS（Backend as a Service）**　托管平台通过 SDK 或 API 直接提供认证、数据库、对象存储等后端能力。应用配置数据模型与访问规则，必要时再补充自定义服务。
 
-[firebase.google.com · 1](https://firebase.google.com/docs/build)　·　[firebase.google.com · 2](https://firebase.google.com/docs/firestore/security/get-started)
+[firebase.google.com · 1](https://firebase.google.com/docs/build)　·　[firebase.google.com · 2](https://firebase.google.com/docs/firestore/security/get-started)　·　[独立练习](#try-c0603)
 
 </details>
 
@@ -178,13 +190,62 @@ try {
 | 匿名者 | 读取收藏 | 拒绝 |
 | Alice | 再读确认原值，删除收藏 | 成功 |
 
-`request.resource.data` 在更新时代表合并后的目标文档，所以可以只修改 done 而仍校验 title。规则不是查询结果过滤器，查询本身必须保证只会返回授权数据。服务端管理 SDK 的权限模型也与这里的客户端 SDK 不同，要为服务身份配置 IAM。
+`request.resource.data` 在更新时代表合并后的目标文档，所以可以只修改 done 而仍校验 title。规则会判断整个查询是否允许，查询本身必须保证只会返回授权数据。服务端管理 SDK 的权限模型也与这里的客户端 SDK 不同，要为服务身份配置 IAM。
 
 ## 独立验收
 
 新增可选字段 rating，只允许 1 到 5 的整数。既要调整 hasOnly 白名单，也要在字段存在时校验类型和范围。补四组测试，分别覆盖省略、5、0、字符串 "5"。添加它以后，Bob 仍不可写 Alice 的文档。再把函数输入改成空的 pathParameters，确认返回 400，且下一位用户的正常查询照常成功。
 
 [Lambda 处理器](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html) · [网关事件格式](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) · [Lambda 实践](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [Firestore 规则测试](https://firebase.google.com/docs/firestore/security/test-rules-emulator) · [规则单元测试](https://firebase.google.com/docs/rules/unit-tests)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0601"></a>
+
+### Serverless（无服务器）
+
+把读书功能拆为自己的处理器、托管数据库能力和资源访问策略，列出平台负责什么。
+
+<details>
+<summary>核对做法与结果</summary>
+
+平台可管理执行环境、扩缩和部分运维。自己仍负责业务错误、访问规则、超时重试与费用边界。明确可丢弃的内存缓存和必须持久化的书单记录。
+
+[回看讲解](#learn-c0601)
+
+</details>
+
+<a id="try-c0602"></a>
+
+### FaaS（Function as a Service）
+
+为 Lambda 入口构造方法错误、非数字编号、未知书号和 17 四个 HTTP API 事件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按 requestContext.http.method 和 pathParameters.id 组装。结果依次 405、400、404、200。检查 body 是序列化字符串，405 有 Allow。直接调用函数只覆盖处理器层。
+
+[回看讲解](#learn-c0602)
+
+</details>
+
+<a id="try-c0603"></a>
+
+### BaaS（Backend as a Service）
+
+在 Firestore 规则模拟器里用本人、他人和未登录三个身份写同一份收藏，再加一个额外字段。
+
+<details>
+<summary>核对做法与结果</summary>
+
+本人且格式正确才可写，其他身份拒绝，额外字段拒绝。检查 request.resource.data 表示更新后的完整资源。受信任的管理员 SDK 与客户端安全规则的权限路径要分开验证。
+
+[回看讲解](#learn-c0603)
+
+</details>
 
 ---
 

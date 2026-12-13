@@ -8,6 +8,8 @@
 
 ## 版本控制系统（VCS，Version Control System）
 
+**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0701)
+
 VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动并恢复旧内容。记录单元可以是单个文件修订，也可以是项目的一次提交。
 
 **例子**　某次发布后页面标题出错，先比较两个发布版本的差异，再查引入标题修改的提交，就能确定需要修复的范围。
@@ -21,6 +23,8 @@ VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动�
 <a id="term-02"></a>
 
 ## 本地版本控制（Local VCS）
+
+**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0702)
 
 本地版本控制把文件的多次修订组织在本机历史库中，使用修订标识取回某一版，适合单人跟踪配置文件或文稿的演变。
 
@@ -36,6 +40,8 @@ VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动�
 
 ## SCCS（Source Code Control System）
 
+**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0703)
+
 SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，用 SID 标识修订。`get` 可取出特定版本，`delta` 可把编辑结果记入历史。
 
 **例子**　若 `s.notes` 中已有 SID 为 1.2 和 1.3 的修订，可用 `get -r1.2 s.notes` 取出 1.2 版工作文件做对照。
@@ -49,6 +55,8 @@ SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，
 <a id="term-04"></a>
 
 ## RCS（Revision Control System）
+
+**实战讲解**　[18.01　改一行书名，再找回改动前的原文](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#learn-c0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/01-local/README.md#try-c0704)
 
 RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co` 检出工作文件，`ci` 签入新修订，严格锁定模式可协调针对同一修订的修改。
 
@@ -64,6 +72,8 @@ RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co`
 
 ## 集中式版本控制（CVCS，Centralized VCS）
 
+**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0705)
+
 团队共享一个权威版本库，各自在工作副本编辑，通过更新取得其他人的修改，通过提交把自己的更改写入中央历史。CVS 和 Subversion 是常见例子。
 
 **例子**　中央服务器暂时不可达时，已有工作副本的开发者可以继续编辑和本地测试。恢复连接后，再同步修改并提交。
@@ -77,6 +87,8 @@ RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co`
 <a id="term-06"></a>
 
 ## CVS（Concurrent Versions System）
+
+**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0706)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0706)
 
 CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更新合并仓库中的修改。它为文件分别维护修订号，可使用标签标出一组发布版本。
 
@@ -92,6 +104,8 @@ CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更�
 
 ## Apache Subversion（SVN）
 
+**实战讲解**　[18.02　让作者和校对通过同一个中央仓库交换改动](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#learn-c0707)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/02-central/README.md#try-c0707)
+
 SVN 使用集中式版本库，成功提交后整个版本库树形成一个新修订号。一次提交涉及多个文件时，这些改动作为一组被接受或拒绝。
 
 **例子**　在修订 41 的基础上，只改一份说明并成功提交得到修订 42。查看修订 42 的整棵树仍能找到未改动的源文件。
@@ -105,6 +119,8 @@ SVN 使用集中式版本库，成功提交后整个版本库树形成一个新�
 <a id="term-08"></a>
 
 ## 分布式版本控制（DVCS，Distributed VCS）
+
+**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0708)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0708)
 
 分布式版本控制允许多个仓库各自形成历史，再通过仓库间同步交换提交。常规完整克隆在本地保留历史，许多操作无需连接远端。
 
@@ -120,6 +136,8 @@ SVN 使用集中式版本库，成功提交后整个版本库树形成一个新�
 
 ## BitKeeper
 
+**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0709)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0709)
+
 BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克隆仓库并通过推拉交换变更。Linux 内核项目从 2002 年开始用它协调开发。
 
 **例子**　开发者在自己的克隆中完成修改并形成变更集，再向协作者推送。接收方可以整合一组相互关联的改动。
@@ -133,6 +151,8 @@ BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克�
 <a id="term-10"></a>
 
 ## Linus Torvalds
+
+**实战讲解**　[18.03　从 Linux 内核协作史理解克隆、本地提交与拉取](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#learn-c0710)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/03-bitkeeper/README.md#try-c0710)
 
 Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper 的合作发生变化，他发起 Git 开发，希望支撑大型项目快速、分布式的并行协作。
 
@@ -148,6 +168,8 @@ Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper
 
 ## Git
 
+**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0711)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0711)
+
 Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录下次普通提交将使用的内容，本地仓库保存提交及其关联对象。
 
 **例子**　把标题改成 A 后执行 `git add README.md`，再改成 B 并运行普通的 `git commit`。提交中是 A，工作区仍是 B。
@@ -162,6 +184,8 @@ Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录�
 
 ## 分支（Branch）
 
+**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0712)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0712)
+
 Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前分支，在这个分支上创建提交时，分支前进到新提交。
 
 **例子**　从 `main` 创建并切换到 `draft`，两者起初指向同一个提交。在 `draft` 上提交一次，再看 `git log --oneline --decorate --all`，两个名字已指向不同提交。
@@ -175,6 +199,8 @@ Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前�
 <a id="term-13"></a>
 
 ## 代码托管平台与 GitHub
+
+**实战讲解**　[18.04　解决一次 Git 同行冲突，再由独立克隆验收](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#learn-c0713)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/04-git/README.md#try-c0713)
 
 GitHub 托管 Git 仓库，并围绕分支提供拉取请求（Pull Request）、评审和问题跟踪。团队可以通过拉取请求讨论差异，检查完成后再合并到目标分支。
 

@@ -6,6 +6,15 @@
 
 **部分实测**　Node 24、Miniflare 4、Workers Cache API 和本地上游绑定。6 次 GET、4 次回源，另验收 404 与 405。未在真实边缘节点部署或测量跨地区延迟
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [edge.test.mjs](edge.test.mjs)
+- [package.json](package.json)
+- [worker.mjs](worker.mjs)
+
+</details>
+
 <a id="learn-c0604"></a><a id="learn-c0605"></a>
 
 <details>
@@ -13,11 +22,11 @@
 
 **边缘计算（Edge Computing）**　在靠近用户或数据产生位置的节点执行部分计算，减少到中心区域的往返。适合短路径判断、响应改写或局部处理。
 
-[AWS](https://aws.amazon.com/what-is/edge-computing/)　·　[developers.cloudflare.com](https://developers.cloudflare.com/workers/reference/how-workers-works/)
+[AWS](https://aws.amazon.com/what-is/edge-computing/)　·　[developers.cloudflare.com](https://developers.cloudflare.com/workers/reference/how-workers-works/)　·　[独立练习](#try-c0604)
 
 **CDN（Content Delivery Network）**　通过分布式边缘节点交付内容。满足缓存条件的请求命中可用副本后就近返回，未命中则按配置访问上级缓存或源站。
 
-[AWS 文档 · 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html)
+[AWS 文档 · 1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html)　·　[独立练习](#try-c0605)
 
 </details>
 
@@ -140,6 +149,40 @@ try {
 给上游增加地区参数。让同一语言在两个地区返回不同的介绍，先观察现有键导致的串用，再把校验过的地区同时加入上游请求与缓存键。给一个响应加 Set-Cookie，检查重复访问仍然为 BYPASS。若始终没有命中，确认请求完全同键，运行时缓存已启用，写入被等待，且响应符合当前明确的缓存协议。若要部署，需要给 ORIGIN 配置真实的服务绑定，不能把测试中的 member 逻辑当成权限系统。
 
 [Miniflare](https://developers.cloudflare.com/workers/testing/miniflare/get-started/) · [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/) · [Workers 执行模型](https://developers.cloudflare.com/workers/reference/how-workers-works/) · [CloudFront 缓存键设计](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0604"></a>
+
+### 边缘计算（Edge Computing）
+
+在边缘函数里给 /books 加一个语言维度，同一用户带身份头时不得命中匿名结果。
+
+<details>
+<summary>核对做法与结果</summary>
+
+把允许的语言归一化并纳入请求键。带 Cookie 或 Authorization 的请求绕过共享缓存，响应标成 private, no-store。通过 X-Study-Cache 和回源计数验证，别只看 HTTP 200。
+
+[回看讲解](#learn-c0604)
+
+</details>
+
+<a id="try-c0605"></a>
+
+### CDN（Content Delivery Network）
+
+依次请求匿名中文、匿名中文、匿名英文、带身份的中文。预测缓存轨迹和回源次数。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在同一空缓存且源响应满足本例存储条件时，顺序是 MISS、HIT、MISS、BYPASS，回源三次。有 Set-Cookie、未知 Vary 或错误响应应额外绕过。各边缘节点可能独立缓存。
+
+[回看讲解](#learn-c0605)
+
+</details>
 
 ---
 

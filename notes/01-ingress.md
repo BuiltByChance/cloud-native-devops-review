@@ -8,6 +8,8 @@
 
 ## Web 服务器（Web Server）
 
+**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0101)
+
 在网络上接收 HTTP 请求并返回响应的软件，也可指承载它的机器。既能直接提供静态文件，也能把动态请求交给其他程序。
 
 **例子**　请求 `/logo.svg` 时读取磁盘文件，请求 `/books` 时把请求交给查数据库的应用。两个响应共享外部域名。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## NGINX（Nginx）
+
+**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0102)
 
 主进程管理配置与工作进程，工作进程以事件驱动方式处理连接。HTTP 配置可按主机与路径选择文件服务、代理等行为。
 
@@ -36,9 +40,11 @@
 
 ## 反向代理（Reverse Proxy）
 
+**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0103)
+
 代理代表服务端接收外部请求，选定上游后转发，再把响应送回客户端。它可以统一处理 TLS、路由、缓冲与头部传递。
 
-**例子**　在普通前缀 `location /api/` 下，`proxy_pass http://app/;` 将 `/api/books` 转为 `/books`；若写 `proxy_pass http://app;`，原请求路径通常保留。
+**例子**　在普通前缀 `location /api/` 下，`proxy_pass http://app/;` 将 `/api/books` 转为 `/books`。若写 `proxy_pass http://app;`，原请求路径通常保留。
 
 **辨析**　有无 URI 会改变前缀替换规则。正则 location、变量或 rewrite 另有约束，不能只凭尾斜杠套用结论。
 
@@ -49,6 +55,8 @@
 <a id="term-04"></a>
 
 ## 负载均衡（Load Balancing）
+
+**实战讲解**　[11.05　NGINX 同时提供静态首页和双副本反向代理](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#learn-c0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/05-nginx/README.md#try-c0104)
 
 在多个可用实例之间分配流量。可按轮询、权重或活跃连接等选择上游，目的在于分担处理压力并容纳实例变化。
 
@@ -64,6 +72,8 @@
 
 ## Caddy
 
+**实战讲解**　[11.06　Caddy 用互斥的处理分支划分静态文件和 API](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#learn-c0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/06-caddy/README.md#try-c0105)
+
 支持自动 HTTPS 的 Web 服务器。为符合条件的站点管理证书和续期，并通常建立从 HTTP 到 HTTPS 的重定向。
 
 **例子**　站点配置写入可公开验证的域名和 `reverse_proxy localhost:8080`，Caddy 对外处理加密连接，应用监听本地端口。
@@ -77,6 +87,8 @@
 <a id="term-06"></a>
 
 ## LiteSpeed Web Server
+
+**实战讲解**　[11.07　LiteSpeed Web Server 给练习虚拟主机接入库存后端](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#learn-c0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/07-litespeed/README.md#try-c0106)
 
 面向网站托管的 Web 服务器，商业版提供与 Apache 配置兼容的能力，可配合 PHP 处理器、控制面板和页面缓存工作。
 

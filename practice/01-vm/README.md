@@ -6,6 +6,14 @@
 
 **实测**　QEMU 8.2、TCG 软件仿真、Linux 6.8 x86-64、静态 BusyBox。实际启动、运行 PID 1、打印结果并关机。未启用 KVM 硬件加速
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [boot.sh](boot.sh)
+- [init](init)
+
+</details>
+
 <a id="learn-c0202"></a><a id="learn-c0203"></a>
 
 <details>
@@ -13,11 +21,11 @@
 
 **虚拟机（Virtual Machine / VM）**　软件模拟出 CPU、内存、磁盘和网卡等硬件环境，来宾系统在其中运行自己的内核和用户程序。
 
-[redhat.com](https://www.redhat.com/en/topics/virtualization/what-is-a-virtual-machine)
+[redhat.com](https://www.redhat.com/en/topics/virtualization/what-is-a-virtual-machine)　·　[独立练习](#try-c0202)
 
 **Hypervisor（虚拟机监控程序）**　在物理资源和虚拟机之间提供虚拟硬件与隔离，协调 CPU 调度、内存映射和设备访问。可直接运行在硬件上，也可依托宿主系统。
 
-[redhat.com](https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor)
+[redhat.com](https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor)　·　[独立练习](#try-c0203)
 
 </details>
 
@@ -91,6 +99,40 @@ poweroff -f
 **排错**　找不到 /init 时检查可执行位、文件换行、解释器路径和 BusyBox 是否静态链接。没有控制台输出时核对串口参数。内核架构不匹配时回到发行包核对架构。脚本只创建自己的临时目录，启动过程不挂接宿主原有磁盘。
 
 [QEMU 系统仿真与加速](https://www.qemu.org/docs/master/system/introduction.html) · [直接启动 Linux](https://www.qemu.org/docs/master/system/linuxboot.html) · [initramfs](https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0202"></a>
+
+### 虚拟机（Virtual Machine / VM）
+
+把来宾内存换成 384M，再让 init 打印当前 PID、内核版本和机器名。哪些信息属于来宾？
+
+<details>
+<summary>核对做法与结果</summary>
+
+跟踪虚拟 CPU 与内存、来宾内核、初始文件系统和用户态 init。控制台应看见 PID 1 和来宾机器名。实际可用内存小于配置上限，不能从一个主机进程的常驻内存直接推断来宾可用量。
+
+[回看讲解](#learn-c0202)
+
+</details>
+
+<a id="try-c0203"></a>
+
+### Hypervisor（虚拟机监控程序）
+
+标出 QEMU 实验中指令执行、虚拟设备、内核和用户进程分别由哪一层提供。怎样证明用了硬件加速？
+
+<details>
+<summary>核对做法与结果</summary>
+
+核对启动参数和可用加速器。本例 TCG 是软件翻译与仿真路径，设备模型由 QEMU 提供，来宾运行自己的内核。能成功启动不能证明使用了 KVM 或其他硬件辅助。
+
+[回看讲解](#learn-c0203)
+
+</details>
 
 ---
 

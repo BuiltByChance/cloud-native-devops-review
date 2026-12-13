@@ -6,6 +6,13 @@
 
 **实测**　隔离虚拟机中的 K3s v1.37.3 单节点、containerd。实际加载上一章镜像，访问 Service，注入 404，核对 EndpointSlice，回滚并验证 Pod 重建。kind 启动命令供本地复现
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [shelf.yaml](shelf.yaml)
+
+</details>
+
 ## 先把对象关系串起来
 
 <a id="learn-c0301"></a><a id="learn-c0302"></a><a id="learn-c0303"></a>
@@ -15,15 +22,15 @@
 
 **容器编排（Container Orchestration）**　跨主机协调容器工作负载的部署、调度、扩缩、网络与恢复。编排系统根据可用资源和约束安排运行位置，并跟踪运行状态。
 
-[Kubernetes 文档](https://kubernetes.io/docs/concepts/overview/)
+[Kubernetes 文档](https://kubernetes.io/docs/concepts/overview/)　·　[独立练习](#try-c0301)
 
 **Kubernetes（K8s）**　通过 API 对象管理集群。控制平面保存目标并协调调度，节点上的 kubelet 配合容器运行时维护分配给本节点的 Pod。
 
-[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/architecture/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/services-networking/service/)
+[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/architecture/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/services-networking/service/)　·　[独立练习](#try-c0302)
 
 **声明式管理（Declarative）**　在配置里描述希望保持的目标状态，系统比较实际状态并选择必要动作。配置版本可参与评审、差异分析和回退。
 
-[Kubernetes 文档](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)
+[Kubernetes 文档](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)　·　[独立练习](#try-c0303)
 
 </details>
 
@@ -122,11 +129,11 @@ spec:
 
 **控制循环（Control Loop）**　控制器持续观察当前状态，对照期望值执行调谐，再观察动作产生的结果。多个控制器协作，逐步消除差距。
 
-[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/architecture/controller/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/architecture/controller/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)　·　[独立练习](#try-c0304)
 
 **Pod 与就绪探测（Readiness Probe）**　同一 Pod 内的容器共享网络和可选卷。就绪探测向平台报告应用能否接收流量，存活探测用于判断是否需要重启容器。
 
-[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/workloads/pods/)
+[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)　·　[Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/workloads/pods/)　·　[独立练习](#try-c0305)
 
 </details>
 
@@ -189,6 +196,85 @@ bookctl get pods -l app=shelf -w
 **改写题**　把清单副本数改为 3 后重新 apply，核对就绪地址数。再临时让 Service 的标签值与 Pod 不一致，预判 Deployment 是否仍能变为 3/3，并观察地址集合。恢复后检查。若出现 ErrImageNeverPull，先核对引擎与集群的镜像存储以及节点架构。结束后可以用 `bookctl delete -f shelf.yaml` 清理这两项练习对象。仅当确认 kind 集群为本章新建且无其他工作负载时，才用 `kind delete cluster --name shelf-study` 释放它。
 
 [kind 加载镜像](https://kind.sigs.k8s.io/docs/user/quick-start/) · [K3s 离线运行](https://docs.k3s.io/installation/airgap) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [探测](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) · [EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0301"></a>
+
+### 容器编排（Container Orchestration）
+
+只用容器命令启动两份实例，和交给 Deployment 维护两份副本相比，移走其中一个后谁负责恢复？
+
+<details>
+<summary>核对做法与结果</summary>
+
+对照期望副本数与现有副本数。Deployment 管理 ReplicaSet，后者补齐 Pod，调度器选择节点，节点端启动容器。服务发现通过标签和就绪状态决定可供流量使用的端点。
+
+[回看讲解](#learn-c0301)
+
+</details>
+
+<a id="try-c0302"></a>
+
+### Kubernetes（K8s）
+
+将练习 Deployment 的副本改成 3，核对 Deployment、Pod、Service 与 EndpointSlice 的一致性。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先确认操作的是临时集群和专用命名空间。在同一清单修改 replicas，apply 后等待就绪，再看匹配标签与 ready 端点。若卡在拉镜像，检查本例的 Never 策略和节点本地镜像。
+
+[回看讲解](#learn-c0302)
+
+</details>
+
+<a id="try-c0303"></a>
+
+### 声明式管理（Declarative）
+
+只在文件中把期望副本从 2 改成 3，不提交给 API。再 apply 相同清单两次。
+
+<details>
+<summary>核对做法与结果</summary>
+
+仅编辑文件不会更新集群。提交后 spec 反映新期望，status 逐步追上。重复提交相同声明不应多加三份。检查是否有其他控制器也在写同一个字段。
+
+[回看讲解](#learn-c0303)
+
+</details>
+
+<a id="try-c0304"></a>
+
+### 控制循环（Control Loop）
+
+在专用练习环境让一个受管理的 Pod 消失。用哪几份证据说明恢复过程？
+
+<details>
+<summary>核对做法与结果</summary>
+
+事前记录 UID、期望与就绪数。事件发生后观察 ReplicaSet 和新的 Pod UID，等待替代实例通过就绪探测。应用副本补齐并不证明旧实例本地文件自动恢复。
+
+[回看讲解](#learn-c0304)
+
+</details>
+
+<a id="try-c0305"></a>
+
+### Pod 与就绪探测（Readiness Probe）
+
+把新版本的 readiness 路径改为不存在的地址，保持 liveness 正常。为什么能看到 Running 但 0/1？
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查探测 404、Ready 条件与 EndpointSlice 的 ready 标记。存活与接流量是两种判断。核对旧副本仍服务，再回滚，确认全部目标副本就绪且 /books 返回预期。
+
+[回看讲解](#learn-c0305)
+
+</details>
 
 ---
 

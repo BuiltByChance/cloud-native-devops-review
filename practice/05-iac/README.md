@@ -6,6 +6,15 @@
 
 **实测**　Terraform 1.17.3 内置 terraform_data、Ansible Core 2.16.3 本机连接。验证计划退出码、文件前后值、处理器和重复执行。未创建云资源
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [.gitignore](.gitignore)
+- [main.tf](main.tf)
+- [render.yaml](render.yaml)
+
+</details>
+
 ## 决定谁负责哪份状态
 
 <a id="learn-c0501"></a><a id="learn-c0502"></a>
@@ -15,11 +24,11 @@
 
 **基础设施即代码（IaC）**　将环境资源和配置写成可版本化、可检查、可重复执行的定义，利用自动化减少手工配置差异，并让变更有可追溯的依据。
 
-[developer.hashicorp.com](https://developer.hashicorp.com/terraform/intro)
+[developer.hashicorp.com](https://developer.hashicorp.com/terraform/intro)　·　[独立练习](#try-c0501)
 
 **Terraform**　通过提供程序调用资源 API，用状态将配置地址与实际对象关联。plan 计算拟议变更，apply 执行经确认的变更。
 
-[developer.hashicorp.com · 1](https://developer.hashicorp.com/terraform/intro)　·　[developer.hashicorp.com · 2](https://developer.hashicorp.com/terraform/language/state)
+[developer.hashicorp.com · 1](https://developer.hashicorp.com/terraform/intro)　·　[developer.hashicorp.com · 2](https://developer.hashicorp.com/terraform/language/state)　·　[独立练习](#try-c0502)
 
 </details>
 
@@ -81,7 +90,7 @@ cat desired.json
 
 **Ansible**　用 inventory 组织目标主机，以 playbook 编排任务，通过模块把软件包、文件或服务调整到目标状态。许多模块支持幂等操作。
 
-[docs.ansible.com · 1](https://docs.ansible.com/ansible/latest/getting_started/introduction.html)　·　[docs.ansible.com · 2](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html)
+[docs.ansible.com · 1](https://docs.ansible.com/ansible/latest/getting_started/introduction.html)　·　[docs.ansible.com · 2](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html)　·　[独立练习](#try-c0503)
 
 </details>
 
@@ -154,6 +163,55 @@ ansible-playbook -i localhost, -c local render.yaml -e @desired.json
 **收尾**　真实项目的 state、计划与导出变量可能带敏感值，不能上传。示例带有 [.gitignore](.gitignore)。真实协作还要设计状态存储、并发锁、访问权限和恢复路径。Terraform 不拥有 Ansible 生成的这个文件，不能指望 Terraform 回退时自动恢复它。将目标改回 2，重新输出并运行 playbook，才算完成一次端到端回退。
 
 [terraform_data](https://developer.hashicorp.com/terraform/language/resources/terraform-data) · [plan](https://developer.hashicorp.com/terraform/cli/commands/plan) · [状态中的敏感数据](https://developer.hashicorp.com/terraform/language/state/sensitive-data) · [Ansible 检查模式](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html) · [Handlers](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0501"></a>
+
+### 基础设施即代码（IaC）
+
+让 Terraform 输出实例数量，Ansible 根据它写应用配置。手动改写生成文件后再运行两者。
+
+<details>
+<summary>核对做法与结果</summary>
+
+明确哪个工具管理哪个对象。Terraform 的输出未变时不一定能看到文件漂移，Ansible 仍可纠正内容。保存预演与第二次无改动的结果，避免两个工具争管同一文件。
+
+[回看讲解](#learn-c0501)
+
+</details>
+
+<a id="try-c0502"></a>
+
+### Terraform
+
+对比 copies=0、2 与 3 的 Terraform 计划，怎样判断有变化、无变化与出错？
+
+<details>
+<summary>核对做法与结果</summary>
+
+零不满足输入验证。在当前状态已应用 2 的前提下，同值计划详细退出码 0，改为 3 为 2，真实错误为 1。核对保存的计划后再应用，状态和计划文件不应公开提交。
+
+[回看讲解](#learn-c0502)
+
+</details>
+
+<a id="try-c0503"></a>
+
+### Ansible
+
+把 app_copies 改为 3。先只看预演差异，再实际执行两轮，记录 handler 的触发。
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查 copy 任务生成的 replicas=3 及文件模式。第一次实际改动通知 handler，第二次相同输入 changed=0。预演本身不应替换正式文件，首次父目录未创建时需区分依赖限制。
+
+[回看讲解](#learn-c0503)
+
+</details>
 
 ---
 

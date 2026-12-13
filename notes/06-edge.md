@@ -8,6 +8,8 @@
 
 ## Serverless（无服务器）
 
+**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0601)
+
 平台承担底层服务器供应、容量调度与部分运行维护，开发者围绕托管服务或代码单元交付功能。具体计费与伸缩规则视产品而定。
 
 **例子**　封面上传后触发处理，空闲期间无需手工维护一组专用工作机。团队仍负责超时、错误处理、数据权限和预算。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## FaaS（Function as a Service）
+
+**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0602)
 
 以函数作为部署执行单元，平台按事件调用用户代码，负责安排执行环境和伸缩。调用可能重试，运行环境也可能被回收或复用。
 
@@ -36,6 +40,8 @@
 
 ## BaaS（Backend as a Service）
 
+**实战讲解**　[16.06　给书目做一个无服务器查询入口和受权限保护的个人书单](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#learn-c0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/06-serverless/README.md#try-c0603)
+
 托管平台通过 SDK 或 API 直接提供认证、数据库、对象存储等后端能力。应用配置数据模型与访问规则，必要时再补充自定义服务。
 
 **例子**　读书应用调用 Firebase Authentication 登录，用 Firestore 保存私人书单。安全规则依据认证身份限制每个人可读写的文档。
@@ -50,6 +56,8 @@
 
 ## 边缘计算（Edge Computing）
 
+**实战讲解**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0604)
+
 在靠近用户或数据产生位置的节点执行部分计算，减少到中心区域的往返。适合短路径判断、响应改写或局部处理。
 
 **例子**　边缘函数读取语言偏好，把访客导向对应的公共目录版本。若每个请求仍跨洲访问中心数据库，端到端延迟仍受远程读取制约。
@@ -63,6 +71,8 @@
 <a id="term-05"></a>
 
 ## CDN（Content Delivery Network）
+
+**实战讲解**　[16.07　在边缘缓存不同语言的书目，隔离会员请求](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#learn-c0605)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/07-edge/README.md#try-c0605)
 
 通过分布式边缘节点交付内容。满足缓存条件的请求命中可用副本后就近返回，未命中则按配置访问上级缓存或源站。
 

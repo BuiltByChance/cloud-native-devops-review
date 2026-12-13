@@ -6,6 +6,15 @@
 
 **实测**　Go 静态编译、Docker Engine 29.1.3、Buildx、Linux cgroup v2。实际构建和启动，核对 PID、UID、CPU、内存及 503 → 200
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [.dockerignore](.dockerignore)
+- [Dockerfile](Dockerfile)
+- [server.go](server.go)
+
+</details>
+
 ## 先定义服务的外部约定
 
 <a id="learn-c0201"></a><a id="learn-c0204"></a><a id="learn-c0205"></a><a id="learn-c0206"></a>
@@ -15,19 +24,19 @@
 
 **云原生（Cloud Native）**　围绕可扩展、可管理和可观测的系统组织应用与运维。借助松耦合组件、声明式接口与自动化，让变化可以被频繁验证和恢复。
 
-[cncf/toc](https://github.com/cncf/toc/blob/main/DEFINITION.md)
+[cncf/toc](https://github.com/cncf/toc/blob/main/DEFINITION.md)　·　[独立练习](#try-c0201)
 
 **容器（Container）**　普通 Linux 容器以受隔离和资源约束的进程运行应用，共享宿主内核，拥有独立的文件系统视图和可配置的网络等环境。
 
-[Docker 文档 · 1](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)　·　[Docker 文档 · 2](https://docs.docker.com/engine/storage/)
+[Docker 文档 · 1](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)　·　[Docker 文档 · 2](https://docs.docker.com/engine/storage/)　·　[独立练习](#try-c0204)
 
 **Docker**　围绕镜像构建、分发和容器运行提供工具。客户端向守护进程发出操作请求，镜像仓库保存并分发可复用的制品。
 
-[Docker 文档 · 1](https://docs.docker.com/engine/)　·　[Docker 文档 · 2](https://docs.docker.com/reference/cli/docker/image/build/)
+[Docker 文档 · 1](https://docs.docker.com/engine/)　·　[Docker 文档 · 2](https://docs.docker.com/reference/cli/docker/image/build/)　·　[独立练习](#try-c0205)
 
 **镜像（Image）**　容器启动所用的只读文件系统层和运行配置。镜像层可以复用，运行实例另有自身状态，镜像可通过标签或内容摘要引用。
 
-[Docker 文档 · 1](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)　·　[Docker 文档 · 2](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)
+[Docker 文档 · 1](https://docs.docker.com/build/concepts/dockerfile/)　·　[Docker 文档 · 2](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)　·　[独立练习](#try-c0206)
 
 </details>
 
@@ -63,11 +72,11 @@ ENTRYPOINT ["/shelf"]
 
 **Namespaces（Linux 命名空间）**　将特定全局资源的可见视图分隔开。PID、网络和挂载命名空间分别影响可见进程、网络栈和挂载点等。
 
-[man7.org](https://man7.org/linux/man-pages/man7/namespaces.7.html)　·　[Docker 文档](https://docs.docker.com/engine/network/port-publishing/)
+[man7.org](https://man7.org/linux/man-pages/man7/namespaces.7.html)　·　[Docker 文档](https://docs.docker.com/engine/network/port-publishing/)　·　[独立练习](#try-c0207)
 
 **cgroups（Control Groups）**　Linux 内核按层级组织进程，并通过控制器统计、分配和限制 CPU、内存等资源。子组受到祖先组约束。
 
-[docs.kernel.org](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+[docs.kernel.org](https://docs.kernel.org/admin-guide/cgroup-v2.html)　·　[独立练习](#try-c0208)
 
 </details>
 
@@ -186,6 +195,100 @@ func main() {
 给输出增加由环境变量指定的版本号。同一个镜像启动两个实例，分别设置不同主机名和预热时间。两份服务应该共享镜像，看到不同 UTS 视图，且在同一观察时刻可以一个 ready、另一个仍 warming。再把 CPU 上限改成 0.25，使用同一周期时应观察到配额约为之前的一半。
 
 [Dockerfile](https://docs.docker.com/reference/dockerfile/) · [docker run](https://docs.docker.com/reference/cli/docker/container/run/) · [Linux namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [CNCF 定义](https://github.com/cncf/toc/blob/main/DEFINITION.md)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0201"></a>
+
+### 云原生（Cloud Native）
+
+书目服务要从手动启动改为可重复发布。将镜像、配置、健康状态和版本信息放回各自环节。
+
+<details>
+<summary>核对做法与结果</summary>
+
+构建阶段产出可识别镜像，部署阶段传 READY_DELAY，运行时通过 /live 和 /ready 传递不同健康信号。用同一镜像启动替代实例，记录恢复时间、端点变化与回退依据。
+
+[回看讲解](#learn-c0201)
+
+</details>
+
+<a id="try-c0204"></a>
+
+### 容器（Container）
+
+同一镜像各启动两个实例，改其中一个的主机名和预热时间。两者哪些状态相同？
+
+<details>
+<summary>核对做法与结果</summary>
+
+镜像内程序和默认用户相同，实例的运行状态、主机名与配置可独立。停止一份不会删除镜像或自动终止另一份。再与单独引导内核的虚拟机比较。
+
+[回看讲解](#learn-c0204)
+
+</details>
+
+<a id="try-c0205"></a>
+
+### Docker
+
+用本章 Dockerfile 构建后直接运行 /shelf info 的逻辑，为什么用 docker exec 进 shell 可能失败？
+
+<details>
+<summary>核对做法与结果</summary>
+
+scratch 镜像只复制静态程序，已有 ENTRYPOINT 为 /shelf，可把 info 当作运行参数。检查 uid 为 65532、入口和端口。EXPOSE 只写明容器端口，不自动在宿主发布。
+
+[回看讲解](#learn-c0205)
+
+</details>
+
+<a id="try-c0206"></a>
+
+### 镜像（Image）
+
+给本机构建的同一镜像另加标签，再重建其中一个标签。记录哪个标识会变。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 image inspect 比较本地镜像 ID 与标签。新增标签可以指向同一镜像，标签以后可移动。分发时还要记录仓库清单摘要和目标平台，不能把本地 ID 与远端清单摘要强行等同。
+
+[回看讲解](#learn-c0206)
+
+</details>
+
+<a id="try-c0207"></a>
+
+### Namespaces（Linux 命名空间）
+
+用两个独立容器分别运行 info，比较 PID、UTS、网络和挂载命名空间的标识。
+
+<details>
+<summary>核对做法与结果</summary>
+
+记录 /proc/self/ns 下的链接与可见进程号。同一 PID 数值可在不同命名空间出现，两个 PID 1 不能说明是同一进程。确认未请求共享宿主相应命名空间。
+
+[回看讲解](#learn-c0207)
+
+</details>
+
+<a id="try-c0208"></a>
+
+### cgroups（Control Groups）
+
+给实例设置 64 MiB 内存和半个 CPU 的限额。用应用读到的数据交叉验证配置。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在 cgroup v2 下 memory.max 应为 67108864 字节，cpu.max 的配额与周期比应为 0.5。限额描述上限，不能把它当作当前用量。缺字段时先查控制器与版本。
+
+[回看讲解](#learn-c0208)
+
+</details>
 
 ---
 

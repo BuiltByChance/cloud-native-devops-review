@@ -6,7 +6,17 @@
 - 05 到 07 各自可运行，分别使用 Terraform 与 Ansible、Python 与 Firebase 模拟器、Node 与 Miniflare。无需开通付费云账号。
 - 假数据与临时练习环境用于观察行为。书中的单节点参数、缺少远程认证的本机示范和极小资源分配都不能直接用于真实部署。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**7 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Python 3，进入 [practice/06-serverless](practice/06-serverless/README.md)。
+
+`python -m unittest -v test_handler.py`
+
+**通过条件**　本机处理器区分成功、参数错误、资源不存在和方法错误。此步无需云账户。
 
 ## 构建镜像、验证副本、声明基础设施并处理边缘请求
 
@@ -34,52 +44,16 @@
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
 
----
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
 
-以下保留原有的知识速查、离线自测与独立小实验。
+## 接着练
 
-## 云原生、运维与工程协作复习笔记
+[17　服务监控、日志与前端观测](https://github.com/BuiltByChance/observability-practice)　·　[18　版本控制与持续交付](https://github.com/BuiltByChance/git-cicd-practice)
 
-**8 章 · 67 个复习条目 · 67 道自测题 · 1 个可运行实验**
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)
 
-书目服务上线后，首页正常而接口间歇性出错。沿着版本、制品、容器、调度、代理和监控回查，找出真正接收流量的实例。
+## 补充速查 · 云原生、运维与工程协作
 
-[下载单文件离线手册](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/review.html)　·　[按词查找](index.md)　·　[闭卷自测](quiz.md)　·　[动手实验](lab/README.md)　·　[下载全卷 ZIP](https://github.com/BuiltByChance/cloud-native-devops-review/archive/refs/heads/main.zip)
+这里保留跨专题的 67 条知识速查。每个词条都能跳转到配套的完整练习。
 
-### 按问题选章
-
-| 章节 | 先试着回答 | 条目 |
-| --- | --- | ---: |
-| [01　一个域名背后的服务器](notes/01-ingress.md) | 同一个站点的首页正常、接口却返回 502，应该沿着哪几段查？ | 6 |
-| [02　进程、内核与镜像](notes/02-containers.md) | 同一份应用启动两个副本，哪些会共享，哪些必须隔离？ | 9 |
-| [03　让系统自动恢复目标副本数](notes/03-orchestration.md) | 写下需要三个副本之后，谁发现少了一个，又是谁实际把它启动起来？ | 5 |
-| [04　从提交代码到生产上线](notes/04-delivery.md) | 同一份构建产物已经通过测试，为什么有些团队仍然需要一次人工放行？ | 9 |
-| [05　怎样追查一次上线后的延迟突增](notes/05-operations.md) | 版本没有变、用户却说系统突然变慢，怎样通过配置、指标和日志把范围缩小？ | 14 |
-| [06　代码在哪里运行，内容从哪里返回](notes/06-edge.md) | 用户离机房很远，怎样区分静态文件加速、靠近用户计算和后端按需执行？ | 5 |
-| [07　从文件版本到 Git 协作](notes/07-git.md) | 断网时能先保存几个可回退的版本吗？同事在远端看见这些版本还需要哪一步？ | 13 |
-| [08　让团队装到可预期的依赖](notes/08-deps.md) | 代码没有变化，为什么同事新装的项目却可能多出一个包或出现不同的行为？ | 6 |
-
-### 动手验证 · [控制循环与副本就绪](lab/README.md)
-
-模拟容量不足与副本恢复，区分已创建、已运行和可接流量。下载仓库并解压，在仓库根目录运行 `python lab/demo.py`。只用 Python 3 标准库，建议使用 Python 3.10 或更高版本。
-
-### 分三轮复习
-
-1. **第一次阅读**　从目录中选一个不会回答的问题。读完一章，借助章末场景，把每个名词放回实际流程。
-2. **隔天复述**　做对应章节的[折叠自测](quiz.md)。选择一次发布，逐项记录提交号、锁文件、镜像摘要、期望副本、可用副本、入口路由与错误率。设计一个可验证的回滚条件。
-3. **一周后检验**　先做下方综合题，再运行实验。改一个输入，解释输出为何改变。
-
-#### 新版本有三个实例，只有两个就绪，用户偶发 502。应该先查什么？
-
-<details>
-<summary>查看一种可行的回答</summary>
-
-区分对象数量和实际接流量的端点。比对入口日志、上游地址、就绪探测结果和发布版本。再查调度、配置、资源与依赖，核实流量是否误入未就绪实例。若达到回退条件，恢复已验证的制品与配置，再检查错误率。
-
-</details>
-
-### 离线与来源
-
-把 `review.html` 下载到本地，用浏览器打开即可搜索、切换自测、标记掌握程度。进度仅保存在当前浏览器可用的本地存储中，换设备或移动文件后可能无法沿用。打开外部资料需要联网。
-
-每个条目都附有项目文档、标准、原始论文或维护团队的技术资料。示例用于说明工作机制，具体参数与默认行为请按使用版本核对。
+[词条索引](index.md)　·　[概念自测](quiz.md)　·　[离线速查](https://github.com/BuiltByChance/cloud-native-devops-review/raw/refs/heads/main/review.html)　·　[小实验 · 控制循环与副本就绪](lab/README.md)

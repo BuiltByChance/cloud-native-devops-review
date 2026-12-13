@@ -8,6 +8,8 @@
 
 ## 基础设施即代码（IaC）
 
+**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0501)
+
 将环境资源和配置写成可版本化、可检查、可重复执行的定义，利用自动化减少手工配置差异，并让变更有可追溯的依据。
 
 **例子**　网络、实例和负载均衡配置一起评审。重建测试环境时复用同一套定义，显式传入容量、区域等差异。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## Terraform
+
+**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0502)
 
 通过提供程序调用资源 API，用状态将配置地址与实际对象关联。plan 计算拟议变更，apply 执行经确认的变更。
 
@@ -36,6 +40,8 @@
 
 ## Ansible
 
+**实战讲解**　[16.05　Terraform 计划一次变更，Ansible 把它写成应用配置](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#learn-c0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/05-iac/README.md#try-c0503)
+
 用 inventory 组织目标主机，以 playbook 编排任务，通过模块把软件包、文件或服务调整到目标状态。许多模块支持幂等操作。
 
 **例子**　将一份站点配置分发到三台机器。让文件变化时才触发 handler 重载服务，第二次用相同输入执行通常无需再次重载。
@@ -49,6 +55,8 @@
 <a id="term-04"></a>
 
 ## 监控（Monitoring）
+
+**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0504)
 
 持续收集并检查系统行为，围绕已知风险设置指标、阈值与告警。关注用户是否能完成操作，以及故障持续多久。
 
@@ -64,6 +72,8 @@
 
 ## 可观测性（Observability）
 
+**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0505)
+
 通过系统对外产生的信号推断内部行为。指标展示范围，日志记录事件细节，追踪连接同一次请求经过的服务和耗时。
 
 **例子**　指标提示详情页变慢，追踪显示库存调用占大部分时间，再沿 trace ID 查那次库存查询的日志和版本信息。
@@ -77,6 +87,8 @@
 <a id="term-06"></a>
 
 ## Prometheus
+
+**实战讲解**　[17.01　从四次书目请求看出错误、慢响应和抓取中断](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#learn-c0506)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/01-metrics/README.md#try-c0506)
 
 按指标名和标签组织时间序列，常通过定期抓取端点采样，使用 PromQL 查询、聚合与生成告警规则。
 
@@ -92,6 +104,8 @@
 
 ## Grafana
 
+**实战讲解**　[17.02　Grafana 把错误比例、延迟和采集状态放在同一屏](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#learn-c0507)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/02-grafana/README.md#try-c0507)
+
 用数据源查询、面板和仪表盘组织指标、日志等视图，可通过变量和统一时间范围对照多个维度的变化。
 
 **例子**　同一面板组展示入口流量、5xx 比例和响应耗时，再按集群筛选，对照发布注释定位开始异常的时间。
@@ -105,6 +119,8 @@
 <a id="term-08"></a>
 
 ## 日志聚合（Log Aggregation）
+
+**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0508)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0508)
 
 从不同主机与容器集中收集事件，统一字段、时间和来源，再存入可查询的系统。查询不再依赖原始机器一直存在。
 
@@ -120,6 +136,8 @@
 
 ## ELK Stack
 
+**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0509)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0509)
+
 经典组合包括 Elasticsearch、Logstash、Kibana。常见流向为 Logstash 接入和处理事件，Elasticsearch 存储索引，Kibana 查询展示。
 
 **例子**　将访问记录按规则解析成路径、耗时和状态码，索引后在 Kibana 统计最近一小时最常返回 502 的路径。
@@ -133,6 +151,8 @@
 <a id="term-10"></a>
 
 ## Elasticsearch 日志索引
+
+**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0510)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0510)
 
 把结构化事件作为文档建立索引，字段映射决定可执行的搜索、排序与聚合方式。时间序列日志也可组织为数据流。
 
@@ -148,6 +168,8 @@
 
 ## Logstash
 
+**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0511)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0511)
+
 事件管道通常由输入、过滤和输出组成，可从多种来源读取日志，提取字段、转换类型并发送到目标系统。
 
 **例子**　把一行访问日志里的耗时提取成数字，把时间统一到标准时间字段，再发送到 Elasticsearch 供区间查询。
@@ -161,6 +183,8 @@
 <a id="term-12"></a>
 
 ## Kibana
+
+**实战讲解**　[17.03　ELK 把散落日志变成能按请求编号调查的索引](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#learn-c0512)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/03-elk/README.md#try-c0512)
 
 面向 Elasticsearch 数据的探索、分析与可视化界面，可在 Discover 核对原始文档，再用仪表盘把查询组织为可复用视图。
 
@@ -176,6 +200,8 @@
 
 ## EFK Stack
 
+**实战讲解**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0513)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0513)
+
 由 Elasticsearch、Fluentd、Kibana 组成的日志方案。Fluentd 常部署在节点侧，采集并丰富容器日志，再交给 Elasticsearch。
 
 **例子**　每个节点运行采集器，补上命名空间和 Pod 名称。值班者在 Kibana 按命名空间过滤故障记录。
@@ -189,6 +215,8 @@
 <a id="term-14"></a>
 
 ## Fluentd
+
+**实战讲解**　[17.04　EFK 追踪新增行，区分读取位置和写入确认](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#learn-c0514)　·　[独立练习与参考解法](https://github.com/BuiltByChance/observability-practice/blob/main/practice/04-fluentd/README.md#try-c0514)
 
 通过输入、过滤、标签路由、缓冲和输出插件组织事件流，常用于统一多个日志来源并转发到不同目的地。
 

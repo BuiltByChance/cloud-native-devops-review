@@ -8,6 +8,8 @@
 
 ## 依赖管理（Dependency Management）
 
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0801)
+
 依赖管理负责声明项目需要哪些外部组件、允许哪些版本、怎样解析间接依赖并重建安装结果。清单表达需求，包管理器计算实际依赖关系。
 
 **例子**　在 npm 项目里用 `package.json` 声明运行时库和测试工具，安装后用 `npm ls --all` 查看依赖树，比较升级前后具体改变了哪些包。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## 第三方库（Third-party Library）
+
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0802)
 
 第三方库是由项目之外的维护者提供、供程序调用的可复用代码。一个包可以分发库，也可以只是命令行工具。选用时要核对公开接口、运行环境和维护状况。
 
@@ -36,6 +40,8 @@
 
 ## 直接依赖与传递依赖（Direct / Transitive Dependencies）
 
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0803)
+
 项目自己声明的组件是直接依赖，由这些组件继续引入的包是传递依赖。依赖关系构成有向图，同一个包可能经由多条路径被引入。
 
 **例子**　应用只声明 A 和 C，两者都依赖 B。用 `npm explain B` 可追踪 B 的来源。移除 A 后，C 仍可能让 B 留在依赖树中。
@@ -49,6 +55,8 @@
 <a id="term-04"></a>
 
 ## 运行时依赖与开发依赖（dependencies / devDependencies）
+
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0804)
 
 在 npm 应用中，运行阶段需要的包通常放入 `dependencies`，仅构建、测试或检查代码时使用的包通常列入 `devDependencies`。
 
@@ -64,6 +72,8 @@
 
 ## 语义化版本与版本范围（SemVer）
 
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0805)
+
 语义化版本通过主版本、次版本和修订号表达公开接口的兼容性变化。npm 的范围语法进一步规定安装时允许选择哪些版本。
 
 **例子**　对正式发布版本，`^1.2.3` 允许从 1.2.3 起到 2.0.0 之前的版本，而 `^0.2.3` 的上界是 0.3.0，且不包含上界。
@@ -77,6 +87,8 @@
 <a id="term-06"></a>
 
 ## 锁文件（Lockfile）
+
+**实战讲解**　[18.05　从一行彩色书名追查七个 npm 包](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#learn-c0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/git-cicd-practice/blob/main/practice/05-deps/README.md#try-c0806)
 
 npm 的 `package-lock.json` 记录实际解析出的依赖树，包括直接和间接包的具体版本等信息。将它与清单一起提交，团队就能审阅版本变化并复现安装。
 

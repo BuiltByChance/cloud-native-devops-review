@@ -8,6 +8,8 @@
 
 ## 容器编排（Container Orchestration）
 
+**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0301)
+
 跨主机协调容器工作负载的部署、调度、扩缩、网络与恢复。编排系统根据可用资源和约束安排运行位置，并跟踪运行状态。
 
 **例子**　目录服务需要三个副本并尽量分散到不同节点。节点失效后，可由控制器补建副本并重新安排运行位置。
@@ -22,19 +24,23 @@
 
 ## Kubernetes（K8s）
 
+**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0302)
+
 通过 API 对象管理集群。控制平面保存目标并协调调度，节点上的 kubelet 配合容器运行时维护分配给本节点的 Pod。
 
 **例子**　Deployment 管理版本和副本集，Service 为符合选择条件的一组 Pod 提供稳定入口。替换 Pod 时客户端仍可使用这个服务名。
 
 **辨析**　最小调度单元是 Pod，可含多个紧密协作的容器。保持固定 Pod IP 会让调用方依赖短暂实例。
 
-**合上笔记想一想**　为什么应用互调更适合使用 Service 名称而不是某个 Pod 的地址？
+**合上笔记想一想**　Pod 替换后地址可能改变，应用怎样靠 Service 名称继续调用？
 
 原始资料　[Kubernetes 文档 · 1](https://kubernetes.io/docs/concepts/architecture/) · [Kubernetes 文档 · 2](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 <a id="term-03"></a>
 
 ## 声明式管理（Declarative）
+
+**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0303)
 
 在配置里描述希望保持的目标状态，系统比较实际状态并选择必要动作。配置版本可参与评审、差异分析和回退。
 
@@ -50,6 +56,8 @@
 
 ## 控制循环（Control Loop）
 
+**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0304)
+
 控制器持续观察当前状态，对照期望值执行调谐，再观察动作产生的结果。多个控制器协作，逐步消除差距。
 
 **例子**　期望 3 个副本，现有 2 个，ReplicaSet 控制器请求创建一个 Pod。调度器选择节点，节点启动容器，就绪探测决定是否接收常规流量。
@@ -63,6 +71,8 @@
 <a id="term-05"></a>
 
 ## Pod 与就绪探测（Readiness Probe）
+
+**实战讲解**　[16.03　Kubernetes 把两个副本接入 Service，再让一次发布卡在就绪探测](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#learn-c0305)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cloud-native-devops-review/blob/main/practice/03-kubernetes/README.md#try-c0305)
 
 同一 Pod 内的容器共享网络和可选卷。就绪探测向平台报告应用能否接收流量，存活探测用于判断是否需要重启容器。
 
